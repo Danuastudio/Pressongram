@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pressongram</title>
+    <style>
+        :root {
+            --bg-main: #f4f7f9;
+            --bg-panel: #ffffff;
+            --bg-header: #2aabee;
+            --text-main: #222222;
+            --text-muted: #707579;
+            --msg-in: #ffffff;
+            --msg-out: #effdde;
+            --border: #e6e6e6;
+            --accent: #2aabee;
+            --pattern: #dce6ef;
+        }
+        [data-theme="dark"] {
+            --bg-main: #0e1621;
+            --bg-panel: #17212b;
+            --bg-header: #17212b;
+            --text-main: #f5f5f5;
+            --text-muted: #7f91a4;
+            --msg-in: #182533;
+            --msg-out: #2b5278;
+            --border: #0e1621;
+            --accent: #5288c1;
+            --pattern: #15202b;
+        }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { margin: 0; background: var(--bg-main); color: var(--text-main); height: 100vh; display: flex; justify-content: center; overflow: hidden; }
+        .app { width: 100%; max-width: 500px; height: 100%; background: var(--bg-panel); display: flex; flex-direction: column; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.2); }
+        #auth-screen { position: absolute; inset: 0; background: var(--bg-panel); z-index: 100; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 30px; text-align: center; }
+        #auth-screen h1 { color: var(--accent); margin-bottom: 10px; }
+        #auth-screen input { width: 100%; max-width: 300px; padding: 14px; margin: 8px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-main); color: var(--text-main); font-size: 16px; outline: none; }
+        .btn-primary { width: 100%; max-width: 300px; padding: 14px; margin-top: 12px; background: var(--accent); color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        .btn-secondary { background: transparent; color: var(--accent); border: none; margin-top: 15px; cursor: pointer; font-size: 14px; }
+        .header { background: var(--bg-header); color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 10; border-bottom: 1px solid var(--border); }
+        .header-left { display: flex; align-items: center; gap: 10px; }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; display: inline-block; }
+        .icon-btn { background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; padding: 4px; }
+        .header-title { font-size: 18px; font-weight: bold; }
+        .header-sub { font-size: 12px; opacity: 0.8; }
+        .stories-bar { display: flex; gap: 12px; padding: 10px 16px; background: var(--bg-panel); border-bottom: 1px solid var(--border); overflow-x: auto; flex-shrink: 0; }
+        .stories-bar::-webkit-scrollbar { display: none; }
+        .story-item { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; flex-shrink: 0; width: 60px; }
+        .story-ring { width: 54px; height: 54px; border-radius: 50%; padding: 2px; background: linear-gradient(45deg, #2aabee, #a855f7); display: flex; justify-content: center; align-items: center; }
+        .story-ring.add { background: var(--border); }
+        .story-avatar { width: 100%; height: 100%; border-radius: 50%; background: var(--bg-main); color: var(--text-main); display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 18px; border: 2px solid var(--bg-panel); }
+        .story-name { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: center; }
+        #chats-screen { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+        .chat-list { flex: 1; overflow-y: auto; list-style: none; margin: 0; padding: 0; }
+        .chat-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s; }
+        .chat-item:hover { background: var(--bg-main); }
+        .chat-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 18px; flex-shrink: 0; }
+        .chat-info { flex: 1; overflow: hidden; }
+        .chat-name { font-weight: 600; font-size: 16px; display: flex; align-items: center; gap: 6px; }
+        .badge { font-size: 10px; padding: 2px 6px; border-radius: 6px; background: var(--accent); color: #fff; }
+        .chat-desc { font-size: 13px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+        #room-screen { position: absolute; inset: 0; background: var(--bg-panel); z-index: 20; display: none; flex-direction: column; }
+        #messages { flex: 1; padding: 16px; overflow-y: auto; list-style: none; margin: 0; display: flex; flex-direction: column; gap: 10px; background-color: var(--bg-main); background-image: radial-gradient(var(--pattern) 1px, transparent 1px); background-size: 20px 20px; }
+        .msg { background: var(--msg-in); padding: 9px 14px; border-radius: 14px; border-bottom-left-radius: 4px; max-width: 80%; word-wrap: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.1); align-self: flex-start; }
+        .msg.mine { background: var(--msg-out); border-bottom-left-radius: 14px; border-bottom-right-radius: 4px; align-self: flex-end; }
+        .msg .author { font-size: 12px; font-weight: bold; color: var(--accent); margin-bottom: 3px; }
+        .msg.mine .author { display: none; }
+        .msg .time { font-size: 10px; color: var(--text-muted); text-align: right; margin-top: 4px; }
+        .input-area { display: flex; padding: 10px 14px; background: var(--bg-panel); border-top: 1px solid var(--border); gap: 8px; align-items: center; }
+        .input-area input { flex: 1; padding: 12px 16px; border: 1px solid var(--border); border-radius: 24px; background: var(--bg-main); color: var(--text-main); outline: none; font-size: 15px; }
+        .send-btn { background: var(--accent); color: #fff; border: none; width: 42px; height: 42px; border-radius: 50%; cursor: pointer; display: flex; justify-content: center; align-items: center; flex-shrink: 0; font-size: 18px; }
+        .readonly-banner { padding: 14px; text-align: center; color: var(--text-muted); font-size: 13px; background: var(--bg-panel); border-top: 1px solid var(--border); display: none; }
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200; display: none; justify-content: center; align-items: center; padding: 20px; }
+        .modal-card { background: var(--bg-panel); padding: 24px; border-radius: 16px; width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 12px; }
+        .modal-card input, .modal-card select { padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-main); color: var(--text-main); font-size: 15px; }
+        .story-viewer { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: #fff; width: 100%; max-width: 400px; height: 70vh; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+        .story-text { font-size: 24px; font-weight: bold; text-align: center; margin: auto; word-wrap: break-word; }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <div id="auth-screen">
+        <h1>Pressongram</h1>
+        <p style="color: #22c55e; margin-bottom: 20px; font-weight: 500;">Готов к работе</p>
+        <input type="text" id="auth-user" placeholder="Логин (от 3 символов)" autocomplete="off">
+        <input type="password" id="auth-pass" placeholder="Пароль (от 4 символов)">
+        <button class="btn-primary" onclick="handleAuth('login')">Войти</button>
+        <button class="btn-secondary" onclick="handleAuth('register')">Создать новый аккаунт</button>
+        <p id="auth-status" style="color: #ef4444; font-size: 13px; margin-top: 10px;"></p>
+    </div>
+
+    <div id="chats-screen">
+        <div class="header">
+            <div class="header-left">
+                <span class="status-dot"></span>
+                <span class="header-title">Pressongram</span>
+            </div>
+            <div>
+                <button class="icon-btn" onclick="openCreateModal()" title="Создать группу или канал">➕</button>
+                <button class="icon-btn" onclick="toggleTheme()" title="Сменить тему">🌓</button>
+                <button class="icon-btn" onclick="logout()" title="Выйти">🚪</button>
+            </div>
+        </div>
+
+        <div class="stories-bar" id="stories-bar">
+            <div class="story-item" onclick="addStory()">
+                <div class="story-ring add"><div class="story-avatar">+</div></div>
+                <span class="story-name">Моя история</span>
+            </div>
+        </div>
+
+        <ul class="chat-list" id="chat-list"></ul>
+    </div>
+
+    <div id="room-screen">
+        <div class="header">
+            <div class="header-left">
+                <button class="icon-btn" onclick="closeRoom()">←</button>
+                <div>
+                    <div class="header-title" id="room-title">Чат</div>
+                    <div class="header-sub" id="room-sub">Группа</div>
+                </div>
+            </div>
+            <button class="icon-btn" onclick="toggleTheme()">🌓</button>
+        </div>
+
+        <ul id="messages"></ul>
+
+        <form class="input-area" id="msg-form" onsubmit="sendMessage(event)">
+            <input type="text" id="messageText" autocomplete="off" placeholder="Написать сообщение...">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pressongram</title>
+    <style>
+        :root {
+            --bg-main: #f4f7f9;
+            --bg-panel: #ffffff;
+            --bg-header: #2aabee;
+            --text-main: #222222;
+            --text-muted: #707579;
+            --msg-in: #ffffff;
+            --msg-out: #effdde;
+            --border: #e6e6e6;
+            --accent: #2aabee;
+            --pattern: #dce6ef;
+        }
+        [data-theme="dark"] {
+            --bg-main: #0e1621;
+            --bg-panel: #17212b;
+            --bg-header: #17212b;
+            --text-main: #f5f5f5;
+            --text-muted: #7f91a4;
+            --msg-in: #182533;
+            --msg-out: #2b5278;
+            --border: #0e1621;
+            --accent: #5288c1;
+            --pattern: #15202b;
+        }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { margin: 0; background: var(--bg-main); color: var(--text-main); height: 100vh; display: flex; justify-content: center; overflow: hidden; }
+        .app { width: 100%; max-width: 500px; height: 100%; background: var(--bg-panel); display: flex; flex-direction: column; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.2); }
+        #auth-screen { position: absolute; inset: 0; background: var(--bg-panel); z-index: 100; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 30px; text-align: center; }
+        #auth-screen h1 { color: var(--accent); margin-bottom: 10px; }
+        #auth-screen input { width: 100%; max-width: 300px; padding: 14px; margin: 8px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-main); color: var(--text-main); font-size: 16px; outline: none; }
+        .btn-primary { width: 100%; max-width: 300px; padding: 14px; margin-top: 12px; background: var(--accent); color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        .btn-secondary { background: transparent; color: var(--accent); border: none; margin-top: 15px; cursor: pointer; font-size: 14px; }
+        .header { background: var(--bg-header); color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 10; border-bottom: 1px solid var(--border); }
+        .header-left { display: flex; align-items: center; gap: 10px; }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; display: inline-block; }
+        .icon-btn { background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; padding: 4px; }
+        .header-title { font-size: 18px; font-weight: bold; }
+        .header-sub { font-size: 12px; opacity: 0.8; }
+        .stories-bar { display: flex; gap: 12px; padding: 10px 16px; background: var(--bg-panel); border-bottom: 1px solid var(--border); overflow-x: auto; flex-shrink: 0; }
+        .stories-bar::-webkit-scrollbar { display: none; }
+        .story-item { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; flex-shrink: 0; width: 60px; }
+        .story-ring { width: 54px; height: 54px; border-radius: 50%; padding: 2px; background: linear-gradient(45deg, #2aabee, #a855f7); display: flex; justify-content: center; align-items: center; }
+        .story-ring.add { background: var(--border); }
+        .story-avatar { width: 100%; height: 100%; border-radius: 50%; background: var(--bg-main); color: var(--text-main); display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 18px; border: 2px solid var(--bg-panel); }
+        .story-name { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: center; }
+        #chats-screen { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+        .chat-list { flex: 1; overflow-y: auto; list-style: none; margin: 0; padding: 0; }
+        .chat-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s; }
+        .chat-item:hover { background: var(--bg-main); }
+        .chat-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 18px; flex-shrink: 0; }
+        .chat-info { flex: 1; overflow: hidden; }
+        .chat-name { font-weight: 600; font-size: 16px; display: flex; align-items: center; gap: 6px; }
+        .badge { font-size: 10px; padding: 2px 6px; border-radius: 6px; background: var(--accent); color: #fff; }
+        .chat-desc { font-size: 13px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+        #room-screen { position: absolute; inset: 0; background: var(--bg-panel); z-index: 20; display: none; flex-direction: column; }
+        #messages { flex: 1; padding: 16px; overflow-y: auto; list-style: none; margin: 0; display: flex; flex-direction: column; gap: 10px; background-color: var(--bg-main); background-image: radial-gradient(var(--pattern) 1px, transparent 1px); background-size: 20px 20px; }
+        .msg { background: var(--msg-in); padding: 9px 14px; border-radius: 14px; border-bottom-left-radius: 4px; max-width: 80%; word-wrap: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.1); align-self: flex-start; }
+        .msg.mine { background: var(--msg-out); border-bottom-left-radius: 14px; border-bottom-right-radius: 4px; align-self: flex-end; }
+        .msg .author { font-size: 12px; font-weight: bold; color: var(--accent); margin-bottom: 3px; }
+        .msg.mine .author { display: none; }
+        .msg .time { font-size: 10px; color: var(--text-muted); text-align: right; margin-top: 4px; }
+        .input-area { display: flex; padding: 10px 14px; background: var(--bg-panel); border-top: 1px solid var(--border); gap: 8px; align-items: center; }
+        .input-area input { flex: 1; padding: 12px 16px; border: 1px solid var(--border); border-radius: 24px; background: var(--bg-main); color: var(--text-main); outline: none; font-size: 15px; }
+        .send-btn { background: var(--accent); color: #fff; border: none; width: 42px; height: 42px; border-radius: 50%; cursor: pointer; display: flex; justify-content: center; align-items: center; flex-shrink: 0; font-size: 18px; }
+        .readonly-banner { padding: 14px; text-align: center; color: var(--text-muted); font-size: 13px; background: var(--bg-panel); border-top: 1px solid var(--border); display: none; }
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200; display: none; justify-content: center; align-items: center; padding: 20px; }
+        .modal-card { background: var(--bg-panel); padding: 24px; border-radius: 16px; width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 12px; }
+        .modal-card input, .modal-card select { padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-main); color: var(--text-main); font-size: 15px; }
+        .story-viewer { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: #fff; width: 100%; max-width: 400px; height: 70vh; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+        .story-text { font-size: 24px; font-weight: bold; text-align: center; margin: auto; word-wrap: break-word; }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <div id="auth-screen">
+        <h1>Pressongram</h1>
+        <p style="color: #22c55e; margin-bottom: 20px; font-weight: 500;">Готов к работе</p>
+        <input type="text" id="auth-user" placeholder="Логин (от 3 символов)" autocomplete="off">
+        <input type="password" id="auth-pass" placeholder="Пароль (от 4 символов)">
+        <button class="btn-primary" onclick="handleAuth('login')">Войти</button>
+        <button class="btn-secondary" onclick="handleAuth('register')">Создать новый аккаунт</button>
+        <p id="auth-status" style="color: #ef4444; font-size: 13px; margin-top: 10px;"></p>
+    </div>
+
+    <div id="chats-screen">
+        <div class="header">
+            <div class="header-left">
+                <span class="status-dot"></span>
+                <span class="header-title">Pressongram</span>
+            </div>
+            <div>
+                <button class="icon-btn" onclick="openCreateModal()" title="Создать группу или канал">➕</button>
+                <button class="icon-btn" onclick="toggleTheme()" title="Сменить тему">🌓</button>
+                <button class="icon-btn" onclick="logout()" title="Выйти">🚪</button>
+            </div>
+        </div>
+
+        <div class="stories-bar" id="stories-bar">
+            <div class="story-item" onclick="addStory()">
+                <div class="story-ring add"><div class="story-avatar">+</div></div>
+                <span class="story-name">Моя история</span>
+            </div>
+        </div>
+
+        <ul class="chat-list" id="chat-list"></ul>
+    </div>
+
+    <div id="room-screen">
+        <div class="header">
+            <div class="header-left">
+                <button class="icon-btn" onclick="closeRoom()">←</button>
+                <div>
+                    <div class="header-title" id="room-title">Чат</div>
+                    <div class="header-sub" id="room-sub">Группа</div>
+                </div>
+            </div>
+            <button class="icon-btn" onclick="toggleTheme()">🌓</button>
+        </div>
+
+        <ul id="messages"></ul>
+
+        <form class="input-area" id="msg-form" onsubmit="sendMessage(event)">
+            <input type="text" id="messageText" autocomplete="off" placeholder="Написать сообщение...">
+            <button type="submit" class="send-btn">➤</button>
+        </form>
+        <div class="readonly-banner" id="readonly-banner">Это канал. Писать может только администратор.</div>
+    </div>
+</div>
+
+<div class="modal" id="create-modal">
+    <div class="modal-card">
+        <h3 style="margin: 0;">Создать</h3>
+        <select id="new-chat-type">
+            <option value="group">👥 Группа (пишут все)</option>
+            <option value="channel">📢 Канал (пишете только вы)</option>
+        </select>
+        <input type="text" id="new-chat-name" placeholder="Название группы или канала">
+        <div style="display: flex; gap: 10px; margin-top: 10px;">
+            <button class="btn-primary" style="margin:0;" onclick="createChat()">Создать</button>
+            <button class="btn-secondary" style="margin:0; width: 100%;" onclick="closeModal('create-modal')">Отмена</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="story-modal" onclick="closeModal('story-modal')">
+    <div class="story-viewer" onclick="event.stopPropagation()">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong id="story-author">Автор</strong>
+            <button class="icon-btn" onclick="closeModal('story-modal')">✕</button>
+        </div>
+        <div class="story-text" id="story-content">Текст истории</div>
+        <div style="font-size: 12px; opacity: 0.7; text-align: center;" id="story-time">Только что</div>
+    </div>
+</div>
+
+<script>
+    const channel = new BroadcastChannel('pressongram_sync');
+    let currentUsername = sessionStorage.getItem('pg_active_user') || '';
+    let currentRoomId = null;
+
+    let db = JSON.parse(localStorage.getItem('pg_database') || 'null');
+    if (!db) {
+        db = {
+            users: {},
+            rooms: {
+                'general': { id: 'general', name: 'Общий чат Pressongram', type: 'group', owner: 'Система' }
+            },
+            stories: [],
+            messages: { 'general': [] }
+        };
+        saveDB();
+    }
+
+    function saveDB() {
+        localStorage.setItem('pg_database', JSON.stringify(db));
+        channel.postMessage({ type: 'sync' });
+    }
+
+    channel.onmessage = () => {
+        db = JSON.parse(localStorage.getItem('pg_database'));
+        if (currentUsername) {
+            renderAll();
+            if (currentRoomId) renderRoomMessages(currentRoomId);
+        }
+    };
+
+    if (localStorage.getItem('pg_theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+    }
+    function toggleTheme() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        localStorage.setItem('pg_theme', isDark ? 'light' : 'dark');
+    }
+
+    function handleAuth(mode) {
+        const alias = document.getElementById('auth-user').value.trim();
+        const pass = document.getElementById('auth-pass').value.trim();
+        const status = document.getElementById('auth-status');
+
+        if (alias.length < 3 || pass.length < 4) {
+            status.textContent = "Логин от 3 символов, пароль от 4 символов";
+            return;
+        }
+
+        if (mode === 'register') {
+            if (db.users[alias]) {
+                status.textContent = "Этот логин уже занят";
+                return;
+            }
+            db.users[alias] = { pass: pass };
+            saveDB();
+            enterApp(alias);
+        } else {
+            if (!db.users[alias]) {
+                status.textContent = "Аккаунт не найден. Нажмите «Создать новый аккаунт»";
+                return;
+            }
+            if (db.users[alias].pass !== pass) {
+                status.textContent = "Неверный пароль";
+                return;
+            }
+            enterApp(alias);
+        }
+    }
+
+    function enterApp(alias) {
+        currentUsername = alias;
+        sessionStorage.setItem('pg_active_user', alias);
+        document.getElementById('auth-screen').style.display = 'none';
+        renderAll();
+    }
+
+    if (currentUsername && db.users[currentUsername]) {
+        document.getElementById('auth-screen').style.display = 'none';
+        renderAll();
+    }
+
+    function logout() {
+        sessionStorage.removeItem('pg_active_user');
+        location.reload();
+    }
+
+    function renderAll() {
+        const list = document.getElementById('chat-list');
+        list.innerHTML = '';
+        Object.values(db.rooms).reverse().forEach(room => {
+            const li = document.createElement('li');
+            li.className = 'chat-item';
+            li.onclick = () => openRoom(room);
+
+            const typeLabel = room.type === 'channel' ? 'Канал' : 'Группа';
+            const avatar = document.createElement('div');
+            avatar.className = 'chat-avatar';
+            avatar.textContent = room.name.charAt(0).toUpperCase();
+
+            const info = document.createElement('div');
+            info.className = 'chat-info';
+
+            const nameDiv = document.createElement('div');
+            nameDiv.className = 'chat-name';
+            nameDiv.textContent = room.name + ' ';
+
+            const badge = document.createElement('span');
+            badge.className = 'badge';
+            badge.textContent = typeLabel;
+            nameDiv.appendChild(badge);
+
+            const desc = document.createElement('div');
+            desc.className = 'chat-desc';
+            desc.textContent = 'Создатель: ' + room.owner;
+
+            info.appendChild(nameDiv);
+            info.appendChild(desc);
+            li.appendChild(avatar);
+            li.appendChild(info);
+            list.appendChild(li);
+        });
+
+        const bar = document.getElementById('stories-bar');
+        bar.innerHTML = '';
+        const addDiv = document.createElement('div');
+        addDiv.className = 'story-item';
+        addDiv.onclick = addStory;
+        
+        const addRing = document.createElement('div');
+        addRing.className = 'story-ring add';
+        const addAv = document.createElement('div');
+        addAv.className = 'story-avatar';
+        addAv.textContent = '+';
+        addRing.appendChild(addAv);
+        
+        const addSpan = document.createElement('span');
+        addSpan.className = 'story-name';
+        addSpan.textContent = 'Моя история';
+        
+        addDiv.appendChild(addRing);
+        addDiv.appendChild(addSpan);
+        bar.appendChild(addDiv);
+
+        db.stories.forEach(story => {
+            const ageHours = (Date.now() - story.timestamp) / (1000 * 60 * 60);
+            if (ageHours > 24) return;
+
+            const div = document.createElement('div');
+            div.className = 'story-item';
+            div.onclick = () => {
+                document.getElementById('story-author').textContent = story.user;
+                document.getElementById('story-content').textContent = story.text;
+                const date = new Date(story.timestamp);
+                document.getElementById('story-time').textContent = 'Опубликовано в ' + date.getHours().toString().padStart(2, '0') + ':' + date.getMinutes().toString().padStart(2, '0');
+                document.getElementById('story-modal').style.display = 'flex';
+            };
+
+            const ring = document.createElement('div');
+            ring.className = 'story-ring';
+            const avatar = document.createElement('div');
+            avatar.className = 'story-avatar';
+            avatar.textContent = story.user.charAt(0).toUpperCase();
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'story-name';
+            nameSpan.textContent = story.user;
+
+            ring.appendChild(avatar);
+            div.appendChild(ring);
+            div.appendChild(nameSpan);
+            bar.appendChild(div);
+        });
+    }
+
+    function openCreateModal() { document.getElementById('create-modal').style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    function createChat() {
+        const name = document.getElementById('new-chat-name').value.trim();
+        const type = document.getElementById('new-chat-type').value;
+        if (!name) return;
+
+        const roomId = 'r_' + Date.now();
+        db.rooms[roomId] = { id: roomId, name: name, type: type, owner: currentUsername };
+        db.messages[roomId] = [];
+        saveDB();
+        renderAll();
+
+        document.getElementById('new-chat-name').value = '';
+        closeModal('create-modal');
+    }
+
+    function openRoom(room) {
+        currentRoomId = room.id;
+        document.getElementById('room-title').textContent = room.name;
+        document.getElementById('room-sub').textContent = room.type === 'channel' ? ('Канал • Админ: ' + room.owner) : 'Группа';
+        document.getElementById('room-screen').style.display = 'flex';
+
+        const form = document.getElementById('msg-form');
+        const banner = document.getElementById('readonly-banner');
+        if (room.type === 'channel' && room.owner !== currentUsername) {
+            form.style.display = 'none';
+            banner.style.display = 'block';
+        } else {
+            form.style.display = 'flex';
+            banner.style.display = 'none';
+        }
+        renderRoomMessages(room.id);
+    }
+
+    function renderRoomMessages(roomId) {
+        const messages = document.getElementById('messages');
+        messages.innerHTML = '';
+        const list = db.messages[roomId] || [];
+        list.forEach(data => {
+            const li = document.createElement('li');
+            li.className = 'msg' + (data.user === currentUsername ? ' mine' : '');
+
+            const authorDiv = document.createElement('div');
+            authorDiv.className = 'author';
+            authorDiv.textContent = data.user;
+
+            const textDiv = document.createElement('div');
+            textDiv.textContent = data.text;
+
+            const timeDiv = document.createElement('div');
+            timeDiv.className = 'time';
+            timeDiv.textContent = data.time;
+
+            li.appendChild(authorDiv);
+            li.appendChild(textDiv);
+            li.appendChild(timeDiv);
+            messages.appendChild(li);
+        });
+        messages.scrollTop = messages.scrollHeight;
+    }
+
+    function closeRoom() {
+        document.getElementById('room-screen').style.display = 'none';
+        currentRoomId = null;
+    }
+
+    function sendMessage(event) {
+        event.preventDefault();
+        const input = document.getElementById('messageText');
+        const text = input.value.trim();
+        if (!text || !currentRoomId) return;
+
+        const now = new Date();
+        const time = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+
+        if (!db.messages[currentRoomId]) db.messages[currentRoomId] = [];
+        db.messages[currentRoomId].push({ user: currentUsername, text: text, time: time });
+        saveDB();
+        renderRoomMessages(currentRoomId);
+        input.value = '';
+    }
+
+    function addStory() {
+        const text = prompt("Напишите текст для вашей истории (видна 24 часа):");
+        if (!text || !text.trim()) return;
+
+        db.stories.unshift({ user: currentUsername, text: text.trim(), timestamp: Date.now() });
+        saveDB();
+        renderAll();
+    }
+</script>
+</body>
+</html>
