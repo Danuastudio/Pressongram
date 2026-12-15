@@ -30,96 +30,83 @@
             --pattern: #15202b;
         }
         * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { margin: 0; background: var(--bg-main); color: var(--text-main); height: 100vh; height: 100dvh; display: flex; justify-content: center; overflow: hidden; }
+        body { margin: 0; background: var(--bg-main); color: var(--text-main); height: 100dvh; display: flex; justify-content: center; overflow: hidden; }
         .app { width: 100%; max-width: 500px; height: 100%; background: var(--bg-panel); display: flex; flex-direction: column; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.2); }
+        
         #auth-screen { position: absolute; inset: 0; background: var(--bg-panel); z-index: 100; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 30px; text-align: center; }
-        #auth-screen h1 { color: var(--accent); margin-bottom: 10px; }
+        #auth-screen h1 { color: var(--accent); margin-bottom: 8px; }
         #auth-screen input { width: 100%; max-width: 300px; padding: 14px; margin: 8px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-main); color: var(--text-main); font-size: 16px; outline: none; }
         .btn-primary { width: 100%; max-width: 300px; padding: 14px; margin-top: 12px; background: var(--accent); color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; }
         .btn-secondary { background: transparent; color: var(--accent); border: none; margin-top: 15px; cursor: pointer; font-size: 14px; }
-        .header { background: var(--bg-header); color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 10; border-bottom: 1px solid var(--border); flex-shrink: 0; }
-        .header-left { display: flex; align-items: center; gap: 10px; }
-        .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; display: inline-block; }
-        .icon-btn { background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; padding: 4px; }
-        .header-title { font-size: 18px; font-weight: bold; }
-        .header-sub { font-size: 12px; opacity: 0.8; }
-        
-        .tabs { display: flex; background: var(--bg-panel); border-bottom: 1px solid var(--border); flex-shrink: 0; }
-        .tab-btn { flex: 1; padding: 12px; background: none; border: none; color: var(--text-muted); font-size: 15px; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s; }
-        .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+        .header { background: var(--bg-header); color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 10; border-bottom: 1px solid var(--border); }
+        .header-left { display: flex; align-items: center; gap: 10px; overflow: hidden; }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; display: inline-block; flex-shrink: 0; }
+        .status-dot.online { background: #22c55e; }
+        .icon-btn { background: none; border: none; color: #fff; font-size: 19px; cursor: pointer; padding: 4px; flex-shrink: 0; }
+        .header-title { font-size: 18px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .header-sub { font-size: 12px; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .search-bar { padding: 8px 14px; background: var(--bg-panel); border-bottom: 1px solid var(--border); }
+        .search-bar input { width: 100%; padding: 9px 14px; border-radius: 18px; border: 1px solid var(--border); background: var(--bg-main); color: var(--text-main); font-size: 14px; outline: none; }
 
         .stories-bar { display: flex; gap: 12px; padding: 10px 16px; background: var(--bg-panel); border-bottom: 1px solid var(--border); overflow-x: auto; flex-shrink: 0; }
         .stories-bar::-webkit-scrollbar { display: none; }
         .story-item { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; flex-shrink: 0; width: 60px; }
         .story-ring { width: 54px; height: 54px; border-radius: 50%; padding: 2px; background: linear-gradient(45deg, #2aabee, #a855f7); display: flex; justify-content: center; align-items: center; }
         .story-ring.add { background: var(--border); }
-        .story-avatar { width: 100%; height: 100%; border-radius: 50%; background: var(--bg-main); color: var(--text-main); display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 18px; border: 2px solid var(--bg-panel); }
+        .story-avatar { width: 100%; height: 100%; border-radius: 50%; background: var(--bg-main); color: var(--text-main); display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 18px; border: 2px solid var(--bg-panel); overflow: hidden; }
         .story-name { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: center; }
-        
-        #chats-screen { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
-        .chat-list { flex: 1; overflow-y: auto; list-style: none; margin: 0; padding: 0 0 30px 0; }
-        .chat-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s; }
-        .chat-item:hover { background: var(--bg-main); }
-        .chat-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 18px; flex-shrink: 0; }
-        .chat-avatar.user-av { background: #10b981; }
-        .chat-info { flex: 1; overflow: hidden; }
-        .chat-name { font-weight: 600; font-size: 16px; display: flex; align-items: center; gap: 6px; }
-        .badge { font-size: 10px; padding: 2px 6px; border-radius: 6px; background: var(--accent); color: #fff; }
-        .badge.user-badge { background: #10b981; }
-        .chat-desc { font-size: 13px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-        
-        .info-banner { background: var(--bg-main); color: var(--text-muted); font-size: 12px; padding: 10px 16px; text-align: center; border-bottom: 1px solid var(--border); }
 
-        #room-screen { position: absolute; inset: 0; background: var(--bg-panel); z-index: 20; display: none; flex-direction: column; height: 100%; }
+        .tabs { display: flex; background: var(--bg-panel); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+        .tab-btn { flex: 1; padding: 11px 6px; background: none; border: none; color: var(--text-muted); font-weight: bold; font-size: 13px; cursor: pointer; border-bottom: 2px solid transparent; }
+        .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+        #chats-screen { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+        .chat-list { flex: 1; overflow-y: auto; list-style: none; margin: 0; padding: 0; }
+        .chat-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); cursor: pointer; }
+        .chat-item:hover { background: var(--bg-main); }
+        .chat-avatar { width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 18px; flex-shrink: 0; overflow: hidden; }
+        .chat-avatar img, .story-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .chat-info { flex: 1; overflow: hidden; }
+        .chat-name { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+        .badge { font-size: 10px; padding: 2px 6px; border-radius: 6px; background: var(--accent); color: #fff; flex-shrink: 0; }
+        .chat-desc { font-size: 13px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+                #room-screen { position: absolute; inset: 0; background: var(--bg-panel); z-index: 20; display: none; flex-direction: column; }
         #messages { flex: 1; padding: 16px; overflow-y: auto; list-style: none; margin: 0; display: flex; flex-direction: column; gap: 10px; background-color: var(--bg-main); background-image: radial-gradient(var(--pattern) 1px, transparent 1px); background-size: 20px 20px; }
-        .msg { background: var(--msg-in); padding: 9px 14px; border-radius: 14px; border-bottom-left-radius: 4px; max-width: 80%; word-wrap: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.1); align-self: flex-start; }
-        .msg.mine { background: var(--msg-out); border-bottom-left-radius: 14px; border-bottom-right-radius: 4px; align-self: flex-end; }
+        .msg { background: var(--msg-in); padding: 9px 14px; border-radius: 14px; border-bottom-left-radius: 4px; max-width: 82%; word-wrap: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.1); align-self: flex-start; position: relative; }
+        .msg.mine { background: var(--msg-out); border-bottom-left-radius: 14px; border-bottom-right-radius: 4px; align-self: flex-end; cursor: pointer; }
         .msg .author { font-size: 12px; font-weight: bold; color: var(--accent); margin-bottom: 3px; }
         .msg.mine .author { display: none; }
+        .msg img.chat-photo { max-width: 100%; border-radius: 10px; margin-top: 4px; display: block; cursor: zoom-in; }
+        .msg audio { max-width: 220px; height: 36px; margin-top: 4px; }
         .msg .time { font-size: 10px; color: var(--text-muted); text-align: right; margin-top: 4px; }
-        
-        .input-area { 
-            display: flex; 
-            padding: 12px 14px calc(22px + env(safe-area-inset-bottom, 12px)) 14px; 
-            background: var(--bg-panel); 
-            border-top: 1px solid var(--border); 
-            gap: 10px; 
-            align-items: center; 
-            flex-shrink: 0;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
-        }
-        .input-area input { 
-            flex: 1; 
-            padding: 14px 18px; 
-            border: 1px solid var(--border); 
-            border-radius: 26px; 
-            background: var(--bg-main); 
-            color: var(--text-main); 
-            outline: none; 
-            font-size: 16px; 
-        }
-        .send-btn { 
-            background: var(--accent); 
-            color: #fff; 
-            border: none; 
-            width: 48px; 
-            height: 48px; 
-            border-radius: 50%; 
-            cursor: pointer; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            flex-shrink: 0; 
-            font-size: 20px; 
-        }
-        .readonly-banner { padding: 18px 14px 28px 14px; text-align: center; color: var(--text-muted); font-size: 13px; background: var(--bg-panel); border-top: 1px solid var(--border); display: none; flex-shrink: 0; }
-        
-        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200; display: none; justify-content: center; align-items: center; padding: 20px; }
-        .modal-card { background: var(--bg-panel); padding: 24px; border-radius: 16px; width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 12px; }
-        .modal-card input, .modal-card select { padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-main); color: var(--text-main); font-size: 15px; }
-        .story-viewer { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: #fff; width: 100%; max-width: 400px; height: 70vh; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+
+        .input-area { display: flex; padding: 10px 12px 24px 12px; background: var(--bg-panel); border-top: 1px solid var(--border); gap: 6px; align-items: center; position: relative; }
+        .input-area input[type="text"] { flex: 1; padding: 11px 14px; border: 1px solid var(--border); border-radius: 22px; background: var(--bg-main); color: var(--text-main); outline: none; font-size: 15px; min-width: 0; }
+        .action-btn { background: var(--bg-main); color: var(--accent); border: 1px solid var(--border); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; justify-content: center; align-items: center; flex-shrink: 0; font-size: 17px; }
+        .send-btn { background: var(--accent); color: #fff; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; justify-content: center; align-items: center; flex-shrink: 0; font-size: 17px; }
+        .plus-menu { position: absolute; bottom: 78px; right: 12px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.2); display: none; flex-direction: column; overflow: hidden; z-index: 50; }
+        .plus-menu button { padding: 12px 18px; background: none; border: none; color: var(--text-main); font-size: 15px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); }
+        .plus-menu button:last-child { border-bottom: none; }
+        .readonly-banner { padding: 16px 16px 26px 16px; text-align: center; color: var(--text-muted); font-size: 13px; background: var(--bg-panel); border-top: 1px solid var(--border); display: none; }
+
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200; display: none; justify-content: center; align-items: center; padding: 16px; }
+        .modal-card { background: var(--bg-panel); padding: 20px; border-radius: 16px; width: 100%; max-width: 380px; max-height: 90dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .modal-card label { font-size: 12px; color: var(--text-muted); margin-bottom: -6px; }
+        .modal-card input, .modal-card select, .modal-card textarea { padding: 11px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-main); color: var(--text-main); font-size: 14px; width: 100%; outline: none; }
+        .days-badge { background: rgba(42, 171, 238, 0.15); color: var(--accent); padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; text-align: center; }
+        .avatar-preview { width: 72px; height: 72px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 28px; font-weight: bold; display: flex; justify-content: center; align-items: center; margin: 0 auto; overflow: hidden; cursor: pointer; border: 2px solid var(--accent); }
+        .avatar-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+        .member-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); gap: 8px; }
+        .member-actions { display: flex; gap: 4px; }
+        .mini-btn { padding: 4px 8px; border-radius: 6px; border: none; font-size: 11px; cursor: pointer; font-weight: bold; }
+        .mini-btn.admin { background: #3b82f6; color: #fff; }
+        .mini-btn.kick { background: #ef4444; color: #fff; }
+
+        .story-viewer { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: #fff; width: 100%; max-width: 400px; height: 70vh; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
         .story-text { font-size: 24px; font-weight: bold; text-align: center; margin: auto; word-wrap: break-word; }
-        .empty-state { text-align: center; color: var(--text-muted); padding: 40px 20px; font-size: 14px; }
     </style>
 </head>
 <body>
@@ -127,7 +114,7 @@
 <div class="app">
     <div id="auth-screen">
         <h1>Pressongram</h1>
-        <p style="color: #22c55e; margin-bottom: 20px; font-weight: 500;">Готов к работе</p>
+        <p id="net-status-text" style="color: var(--text-muted); margin-bottom: 18px; font-size: 14px;">Запуск интерфейса...</p>
         <input type="text" id="auth-user" placeholder="Логин (от 3 символов)" autocomplete="off">
         <input type="password" id="auth-pass" placeholder="Пароль (от 4 символов)">
         <button class="btn-primary" onclick="handleAuth('login')">Войти</button>
@@ -138,153 +125,276 @@
     <div id="chats-screen">
         <div class="header">
             <div class="header-left">
-                <span class="status-dot"></span>
-                <div>
-                    <div class="header-title">Pressongram</div>
-                    <div class="header-sub" id="current-user-label"></div>
-                </div>
+                <span class="status-dot" id="status-dot" title="Статус облака"></span>
+                <span class="header-title">Pressongram</span>
             </div>
             <div>
+                <button class="icon-btn" onclick="openSettings()" title="Настройки профиля">⚙️</button>
                 <button class="icon-btn" onclick="openCreateModal()" title="Создать группу или канал">➕</button>
                 <button class="icon-btn" onclick="toggleTheme()" title="Сменить тему">🌓</button>
                 <button class="icon-btn" onclick="logout()" title="Выйти">🚪</button>
             </div>
         </div>
 
-        <div class="stories-bar" id="stories-bar">
-            <div class="story-item" onclick="addStory()">
-                <div class="story-ring add"><div class="story-avatar">+</div></div>
-                <span class="story-name">Моя история</span>
-            </div>
+        <div class="search-bar">
+            <input type="text" id="global-search" placeholder="🔍 Поиск по @username, группам и каналам..." oninput="renderAll()">
         </div>
+
+        <div class="stories-bar" id="stories-bar"></div>
 
         <div class="tabs">
             <button class="tab-btn active" id="tab-chats" onclick="switchTab('chats')">💬 Чаты</button>
+            <button class="tab-btn" id="tab-channels" onclick="switchTab('channels')">📢 Каналы</button>
             <button class="tab-btn" id="tab-users" onclick="switchTab('users')">👤 Люди (<span id="users-count">0</span>)</button>
         </div>
 
         <ul class="chat-list" id="chat-list"></ul>
-        <div id="users-container" style="display: none; flex: 1; overflow-y: auto; flex-direction: column;">
-            <div class="info-banner">Отображаются все аккаунты, созданные на этом устройстве</div>
-            <ul class="chat-list" id="users-list"></ul>
-        </div>
+        <ul class="chat-list" id="channels-list" style="display:none;"></ul>
+        <ul class="chat-list" id="users-list" style="display:none;"></ul>
     </div>
 
     <div id="room-screen">
         <div class="header">
-            <div class="header-left">
-                <button class="icon-btn" onclick="closeRoom()">←</button>
+            <div class="header-left" onclick="openRoomInfo()" style="cursor:pointer;">
+                <button class="icon-btn" onclick="event.stopPropagation(); closeRoom()">←</button>
                 <div>
                     <div class="header-title" id="room-title">Чат</div>
                     <div class="header-sub" id="room-sub">Группа</div>
                 </div>
             </div>
-            <button class="icon-btn" onclick="toggleTheme()">🌓</button>
+            <div>
+                <button class="icon-btn" id="room-manage-btn" onclick="openRoomInfo()" title="Участники и админы">👥</button>
+                <button class="icon-btn" onclick="toggleTheme()">🌓</button>
+            </div>
         </div>
 
         <ul id="messages"></ul>
 
+        <div class="plus-menu" id="plus-menu">
+            <button type="button" onclick="triggerPhoto()">🖼️ Отправить фото</button>
+            <button type="button" id="voice-menu-btn" onclick="toggleVoiceRecord()">🎤 Записать голосовое</button>
+        </div>
+
         <form class="input-area" id="msg-form" onsubmit="sendMessage(event)">
             <input type="text" id="messageText" autocomplete="off" placeholder="Написать сообщение...">
-            <button type="submit" class="send-btn">➤</button>
+            <button type="button" class="action-btn" onclick="triggerPhoto()" title="Прикрепить фото">📎</button>
+            <button type="submit" class="send-btn" title="Отправить">➤</button>
+            <button type="button" class="action-btn" onclick="togglePlusMenu()" title="Дополнительно">➕</button>
         </form>
-        <div class="readonly-banner" id="readonly-banner">Это канал. Писать может только администратор.</div>
+        <input type="file" id="photo-input" accept="image/*" style="display:none;" onchange="handlePhotoSelect(event)">
+        <div class="readonly-banner" id="readonly-banner">Это канал. Писать могут только администраторы.</div>
     </div>
 </div>
 
-<div class="modal" id="create-modal">
-    <div class="modal-card">
-        <h3 style="margin: 0;">Создать</h3>
-        <select id="new-chat-type">
-            <option value="group">👥 Группа (пишут все)</option>
-            <option value="channel">📢 Канал (пишете только вы)</option>
-        </select>
-        <input type="text" id="new-chat-name" placeholder="Название группы или канала">
-        <div style="display: flex; gap: 10px; margin-top: 10px;">
-            <button class="btn-primary" style="margin:0;" onclick="createChat()">Создать</button>
-            <button class="btn-secondary" style="margin:0; width: 100%;" onclick="closeModal('create-modal')">Отмена</button>
+<div class="modal" id="settings-modal" onclick="closeModal('settings-modal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="margin:0;">Настройки профиля</h3>
+            <button class="icon-btn" style="color:var(--text-main);" onclick="closeModal('settings-modal')">✕</button>
         </div>
+        <div class="avatar-preview" id="settings-avatar-preview" onclick="document.getElementById('avatar-input').click()">?</div>
+        <input type="file" id="avatar-input" accept="image/*" style="display:none;" onchange="handleAvatarSelect(event)">
+        <div style="text-align:center; font-size:11px; color:var(--text-muted);">Нажмите на кружок, чтобы загрузить аватарку</div>
+        <div class="days-badge" id="days-badge">Вы с Pressongram: 1 день</div>
+        
+        <label>Username (логин)</label>
+
+                <input type="text" id="set-username" placeholder="Логин">
+        <label>Статус (виден всем в списке людей)</label>
+        <input type="text" id="set-status" placeholder="Например: В сети / На учебе">
+        <label>Описание аккаунта (О себе)</label>
+        <textarea id="set-bio" rows="2" placeholder="Расскажите о себе..."></textarea>
+        <label>Год рождения</label>
+        <input type="number" id="set-birth" placeholder="Например: 2005">
+        <label>Электронный адрес (Email)</label>
+        <input type="email" id="set-email" placeholder="name@example.com">
+        <button class="btn-primary" style="max-width:none; margin-top:6px;" onclick="saveSettings()">Сохранить</button>
+    </div>
+</div>
+
+<div class="modal" id="create-modal" onclick="closeModal('create-modal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+        <h3 style="margin:0;">Создать чат</h3>
+        <label>Тип</label>
+        <select id="new-chat-type">
+            <option value="group">👥 Группа (пишут участники)</option>
+            <option value="channel">📢 Канал (пишут только админы)</option>
+        </select>
+        <label>Доступность</label>
+        <select id="new-chat-privacy">
+            <option value="public">🌐 Публичный (виден всем в поиске)</option>
+            <option value="private">🔒 Приватный (вход только по добавлению)</option>
+        </select>
+        <label>Название</label>
+        <input type="text" id="new-chat-name" placeholder="Название группы или канала">
+        <button class="btn-primary" style="max-width:none; margin:0;" onclick="createChat()">Создать</button>
+        <button class="btn-secondary" style="margin:0;" onclick="closeModal('create-modal')">Отмена</button>
+    </div>
+</div>
+
+<div class="modal" id="manage-modal" onclick="closeModal('manage-modal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="margin:0;" id="manage-title">Управление</h3>
+            <button class="icon-btn" style="color:var(--text-main);" onclick="closeModal('manage-modal')">✕</button>
+        </div>
+        <div id="add-member-box" style="display:flex; gap:6px; margin-top:4px;">
+            <input type="text" id="add-member-input" placeholder="Логин (@username) для добавления">
+            <button class="send-btn" style="border-radius:10px; width:46px;" onclick="addMemberToRoom()">+</button>
+        </div>
+        <div style="font-size:12px; color:var(--text-muted); margin-top:6px;">Участники и админы:</div>
+        <div id="members-list" style="max-height:240px; overflow-y:auto;"></div>
     </div>
 </div>
 
 <div class="modal" id="story-modal" onclick="closeModal('story-modal')">
     <div class="story-viewer" onclick="event.stopPropagation()">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
             <strong id="story-author">Автор</strong>
             <button class="icon-btn" onclick="closeModal('story-modal')">✕</button>
         </div>
         <div class="story-text" id="story-content">Текст истории</div>
-        <div style="font-size: 12px; opacity: 0.8; text-align: center;" id="story-time">Только что</div>
+        <div style="font-size:12px; opacity:0.8; text-align:center;" id="story-time">Только что</div>
     </div>
 </div>
 
+<div class="modal" id="photo-modal" onclick="closeModal('photo-modal')">
+    <img id="full-photo" src="" style="max-width:95%; max-height:90dvh; border-radius:12px;">
+</div>
+
 <script>
-    const channel = new BroadcastChannel('pressongram_sync');
+    const TOPIC = 'pressongram_cloud_v8_55190/';
+    const BROKERS = [
+        'wss://broker.emqx.io:8084/mqtt',
+        'wss://https://hivemq.com'
+    ];
+    let brokerIdx = 0;
+    let client = null;
+
     let currentUsername = localStorage.getItem('pg_active_user') || '';
     let currentRoomId = null;
     let activeTab = 'chats';
+    let tempAvatarData = '';
 
-    let db = JSON.parse(localStorage.getItem('pg_database') || 'null');
+    let db = JSON.parse(localStorage.getItem('pg_database_v8') || 'null');
     if (!db) {
         db = {
             users: {},
             rooms: {
-                'general': { id: 'general', name: 'Общий чат Pressongram', type: 'group', owner: 'Система' }
+                'general': {
+                    id: 'general',
+                    name: 'Общий чат Pressongram',
+                    type: 'group',
+                    privacy: 'public',
+                    owner: 'Система',
+                    admins: ['Система'],
+                    members: []
+                }
             },
             stories: [],
             messages: { 'general': [] }
         };
+        saveLocal();
     }
 
-    function recoverMissingUsers() {
-        let changed = false;
-        if (currentUsername && !db.users[currentUsername]) {
-            db.users[currentUsername] = { pass: '1234', joined: Date.now() };
-            changed = true;
-        }
-        Object.values(db.rooms || {}).forEach(r => {
-            if (r.owner && r.owner !== 'Система' && !db.users[r.owner]) {
-                db.users[r.owner] = { pass: '1234', joined: Date.now() };
-                changed = true;
+    function saveLocal() {
+        try {
+            localStorage.setItem('pg_database_v8', JSON.stringify(db));
+        } catch (e) {}
+    }
+
+    function loadMqttBackground() {
+        const s = document.createElement('script');
+        s.src = 'https://cloudflare.com';
+        s.async = true;
+        s.onload = () => initNetwork();
+        s.onerror = () => {
+            document.getElementById('net-status-text').textContent = 'Автономный режим (готово к работе)';
+        };
+        document.body.appendChild(s);
+    }
+
+    function initNetwork() {
+        if (typeof mqtt === 'undefined') return;
+        client = mqtt.connect(BROKERS[brokerIdx], { connectTimeout: 5000 });
+
+        client.on('connect', () => {
+            document.getElementById('status-dot').classList.add('online');
+            const st = document.getElementById('net-status-text');
+            st.textContent = 'Облако подключено • В сети';
+            st.style.color = '#22c55e';
+            client.subscribe(TOPIC + '#');
+
+            Object.entries(db.users).forEach(([u, info]) => publishData('users/' + u, info));
+            Object.values(db.rooms).forEach(r => publishData('rooms/' + r.id, r));
+        });
+
+        client.on('error', () => {
+            client.end(true);
+            if (brokerIdx + 1 < BROKERS.length) {
+                brokerIdx++;
+                initNetwork();
             }
-            (r.users || []).forEach(u => {
-                if (u && !db.users[u]) {
-                    db.users[u] = { pass: '1234', joined: Date.now() };
-                    changed = true;
-                }
-            });
         });
-        Object.values(db.messages || {}).forEach(msgArr => {
-            (msgArr || []).forEach(m => {
-                if (m.user && m.user !== 'Система' && !db.users[m.user]) {
-                    db.users[m.user] = { pass: '1234', joined: Date.now() };
-                    changed = true;
-                }
-            });
+
+        client.on('offline', () => {
+            document.getElementById('status-dot').classList.remove('online');
         });
-        (db.stories || []).forEach(s => {
-            if (s.user && !db.users[s.user]) {
-                db.users[s.user] = { pass: '1234', joined: Date.now() };
-                changed = true;
+
+        client.on('message', (topic, payload) => {
+            const sub = topic.replace(TOPIC, '');
+            let data;
+            try { data = JSON.parse(payload.toString()); } catch (e) { return; }
+
+            if (sub.startsWith('users/')) {
+                const login = sub.replace('users/', '');
+                db.users[login] = { ...(db.users[login] || {}), ...data };
+                saveLocal();
+                if (currentUsername) renderAll();
+            }
+            else if (sub.startsWith('rooms/')) {
+                const rId = sub.replace('rooms/', '');
+                db.rooms[rId] = data;
+                if (!db.messages[rId]) db.messages[rId] = [];
+                saveLocal();
+                if (currentUsername) {
+                    renderAll();
+                    if (currentRoomId === rId) openRoom(db.rooms[rId]);
+                }
+            }
+            else if (sub.startsWith('stories/')) {
+                const sId = sub.replace('stories/', '');
+                if (!db.stories.some(s => s.id === sId)) {
+                    db.stories.unshift(data);
+                    saveLocal();
+                    if (currentUsername) renderStories();
+                }
+            }
+            else if (sub.startsWith('msgs/')) {
+                const parts = sub.split('/');
+                const rId = parts[1];
+                const mId = parts[2];
+                if (!db.messages[rId]) db.messages[rId] = [];
+                const idx = db.messages[rId].findIndex(m => m.id === mId);
+                if (idx === -1) {
+                    db.messages[rId].push(data);
+                    db.messages[rId].sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+                } else {
+                    db.messages[rId][idx] = data;
+                }
+                saveLocal();
+                if (currentRoomId === rId) renderRoomMessages(rId);
             }
         });
-        if (changed) saveDB();
     }
 
-    recoverMissingUsers();
-
-    function saveDB() {
-        localStorage.setItem('pg_database', JSON.stringify(db));
-        channel.postMessage({ type: 'sync' });
-    }
-
-    channel.onmessage = () => {
-        db = JSON.parse(localStorage.getItem('pg_database'));
-        if (currentUsername) {
-            renderAll();
-            if (currentRoomId) renderRoomMessages(currentRoomId);
+    function publishData(subTopic, obj) {
+        if (client && client.connected) {
+            client.publish(TOPIC + subTopic, JSON.stringify(obj), { retain: true });
         }
-    };
+    }
+
+    setTimeout(loadMqttBackground, 200);
 
     if (localStorage.getItem('pg_theme') === 'dark') {
         document.documentElement.setAttribute('data-theme', 'dark');
@@ -295,57 +405,57 @@
         localStorage.setItem('pg_theme', isDark ? 'light' : 'dark');
     }
 
-    function switchTab(tab) {
-        activeTab = tab;
-        document.getElementById('tab-chats').classList.toggle('active', tab === 'chats');
-        document.getElementById('tab-users').classList.toggle('active', tab === 'users');
-        document.getElementById('chat-list').style.display = tab === 'chats' ? 'block' : 'none';
-        document.getElementById('users-container').style.display = tab === 'users' ? 'flex' : 'none';
-    }
-
     function handleAuth(mode) {
-        const alias = document.getElementById('auth-user').value.trim();
+        const alias = document.getElementById('auth-user').value.trim().replace(/^@/, '');
         const pass = document.getElementById('auth-pass').value.trim();
         const status = document.getElementById('auth-status');
 
         if (alias.length < 3 || pass.length < 4) {
-            status.textContent = "Логин от 3 символов, пароль от 4 символов";
+            status.textContent = 'Логин от 3 символов, пароль от 4 символов';
             return;
         }
 
         if (mode === 'register') {
             if (db.users[alias]) {
-                status.textContent = "Этот логин уже занят";
+                status.textContent = 'Этот логин уже занят';
                 return;
             }
-            db.users[alias] = { pass: pass, joined: Date.now() };
-            saveDB();
+            const userObj = {
+                pass: pass,
+                createdAt: Date.now(),
+                status: 'В сети',
+                bio: '',
+                birthYear: '',
+                email: '',
+                avatar: ''
+            };
+            db.users[alias] = userObj;
+            saveLocal();
+            publishData('users/' + alias, userObj);
             enterApp(alias);
         } else {
             if (!db.users[alias]) {
-                status.textContent = "Аккаунт не найден. Нажмите «Создать новый аккаунт»";
+                status.textContent = 'Аккаунт не найден. Нажмите «Создать новый аккаунт»';
                 return;
             }
             if (db.users[alias].pass !== pass) {
-                status.textContent = "Неверный пароль";
+                status.textContent = 'Неверный пароль';
                 return;
             }
+            if (!db.users[alias].createdAt) db.users[alias].createdAt = Date.now();
             enterApp(alias);
         }
     }
-
     function enterApp(alias) {
         currentUsername = alias;
         localStorage.setItem('pg_active_user', alias);
-        document.getElementById('current-user-label').textContent = '@' + alias;
         document.getElementById('auth-screen').style.display = 'none';
         renderAll();
     }
 
     if (currentUsername && db.users[currentUsername]) {
-        document.getElementById('current-user-label').textContent = '@' + currentUsername;
         document.getElementById('auth-screen').style.display = 'none';
-        renderAll();
+        setTimeout(renderAll, 50);
     }
 
     function logout() {
@@ -353,203 +463,386 @@
         location.reload();
     }
 
-    function openPrivateChat(targetUser) {
-        const pair = [currentUsername, targetUser].sort();
-        const pmId = 'pm_' + pair[0] + '_' + pair[1];
-
-        if (!db.rooms[pmId]) {
-            db.rooms[pmId] = {
-                id: pmId,
-                name: pair[0] + ' & ' + pair[1],
-                type: 'private',
-                users: pair,
-                owner: currentUsername
-            };
-            db.messages[pmId] = [];
-            saveDB();
-            renderAll();
-        }
-        openRoom(db.rooms[pmId]);
-    }
-
-    function getRoomDisplayName(room) {
-        if (room.type === 'private' && room.users) {
-            const other = room.users.find(u => u !== currentUsername);
-            return other || currentUsername + ' (Избранное)';
-        }
-        return room.name;
+    function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById('tab-chats').classList.toggle('active', tab === 'chats');
+        document.getElementById('tab-channels').classList.toggle('active', tab === 'channels');
+        document.getElementById('tab-users').classList.toggle('active', tab === 'users');
+        document.getElementById('chat-list').style.display = tab === 'chats' ? 'block' : 'none';
+        document.getElementById('channels-list').style.display = tab === 'channels' ? 'block' : 'none';
+        document.getElementById('users-list').style.display = tab === 'users' ? 'block' : 'none';
     }
 
     function renderAll() {
-        const list = document.getElementById('chat-list');
-        list.innerHTML = '';
-        Object.values(db.rooms).reverse().forEach(room => {
-            if (room.type === 'private' && room.users && !room.users.includes(currentUsername)) {
-                return;
-            }
+        const query = (document.getElementById('global-search')?.value || '').trim().toLowerCase().replace(/^@/, '');
+        renderStories();
+        renderRoomsLists(query);
+        renderUsersList(query);
+    }
 
-            const li = document.createElement('li');
-            li.className = 'chat-item';
-            li.onclick = () => openRoom(room);
-
-            const displayName = getRoomDisplayName(room);
-            let typeLabel = 'Группа';
-            if (room.type === 'channel') typeLabel = 'Канал';
-            if (room.type === 'private') typeLabel = 'Личный';
-
-            const avatar = document.createElement('div');
-            avatar.className = 'chat-avatar' + (room.type === 'private' ? ' user-av' : '');
-            avatar.textContent = displayName.charAt(0).toUpperCase();
-
-            const info = document.createElement('div');
-            info.className = 'chat-info';
-
-            const nameDiv = document.createElement('div');
-            nameDiv.className = 'chat-name';
-            nameDiv.textContent = displayName + ' ';
-
-            const badge = document.createElement('span');
-            badge.className = 'badge' + (room.type === 'private' ? ' user-badge' : '');
-            badge.textContent = typeLabel;
-            nameDiv.appendChild(badge);
-
-            const desc = document.createElement('div');
-            desc.className = 'chat-desc';
-            const roomMsgs = db.messages[room.id] || [];
-            if (roomMsgs.length > 0) {
-                const last = roomMsgs[roomMsgs.length - 1];
-                desc.textContent = last.user + ': ' + last.text;
-            } else {
-                desc.textContent = room.type === 'private' ? 'Нажмите, чтобы написать' : ('Создатель: ' + room.owner);
-            }
-
-            info.appendChild(nameDiv);
-            info.appendChild(desc);
-            li.appendChild(avatar);
-            li.appendChild(info);
-            list.appendChild(li);
-        });
-
-        const usersList = document.getElementById('users-list');
-        usersList.innerHTML = '';
-        const allUsers = Object.keys(db.users);
-        document.getElementById('users-count').textContent = allUsers.length;
-        
-        if (allUsers.length === 0) {
-            usersList.innerHTML = '<div class="empty-state">Пока нет зарегистрированных пользователей</div>';
-        } else {
-            allUsers.forEach(u => {
-                const li = document.createElement('li');
-                li.className = 'chat-item';
-                li.onclick = () => openPrivateChat(u);
-
-                const avatar = document.createElement('div');
-                avatar.className = 'chat-avatar user-av';
-                avatar.textContent = u.charAt(0).toUpperCase();
-
-                const info = document.createElement('div');
-                info.className = 'chat-info';
-
-                const nameDiv = document.createElement('div');
-                nameDiv.className = 'chat-name';
-                nameDiv.textContent = u + (u === currentUsername ? ' (Вы)' : '');
-
-                const desc = document.createElement('div');
-                desc.className = 'chat-desc';
-                desc.textContent = u === currentUsername ? 'Открыть Избранное (заметки)' : 'Написать личное сообщение';
-
-                info.appendChild(nameDiv);
-                info.appendChild(desc);
-                li.appendChild(avatar);
-                li.appendChild(info);
-                usersList.appendChild(li);
-            });
-        }
-
+    function renderStories() {
         const bar = document.getElementById('stories-bar');
         bar.innerHTML = '';
+
         const addDiv = document.createElement('div');
         addDiv.className = 'story-item';
         addDiv.onclick = addStory;
-        
-        const addRing = document.createElement('div');
-        addRing.className = 'story-ring add';
-        const addAv = document.createElement('div');
-        addAv.className = 'story-avatar';
-        addAv.textContent = '+';
-        addRing.appendChild(addAv);
-        
-        const addSpan = document.createElement('span');
-        addSpan.className = 'story-name';
-        addSpan.textContent = 'Моя история';
-        
-        addDiv.appendChild(addRing);
-        addDiv.appendChild(addSpan);
+        addDiv.innerHTML = '<div class="story-ring add"><div class="story-avatar">+</div></div><span class="story-name">Моя история</span>';
         bar.appendChild(addDiv);
 
         db.stories.forEach(story => {
-            const ageHours = (Date.now() - story.timestamp) / (1000 * 60 * 60);
-            if (ageHours > 24) return;
-
+            if ((Date.now() - story.timestamp) / 3600000 > 24) return;
             const div = document.createElement('div');
             div.className = 'story-item';
             div.onclick = () => {
                 document.getElementById('story-author').textContent = story.user;
                 document.getElementById('story-content').textContent = story.text;
-                const date = new Date(story.timestamp);
-                document.getElementById('story-time').textContent = 'Опубликовано в ' + date.getHours().toString().padStart(2, '0') + ':' + date.getMinutes().toString().padStart(2, '0');
+                const d = new Date(story.timestamp);
+                document.getElementById('story-time').textContent = 'Опубликовано в ' + d.getHours().toString().padStart(2, '0') + ':' + d.getMinutes().toString().padStart(2, '0');
                 document.getElementById('story-modal').style.display = 'flex';
             };
-
-            const ring = document.createElement('div');
-            ring.className = 'story-ring';
-            const avatar = document.createElement('div');
-            avatar.className = 'story-avatar';
-            avatar.textContent = story.user.charAt(0).toUpperCase();
-            const nameSpan = document.createElement('span');
-            nameSpan.className = 'story-name';
-            nameSpan.textContent = story.user;
-
-            ring.appendChild(avatar);
-            div.appendChild(ring);
-            div.appendChild(nameSpan);
+            const uAvatar = db.users[story.user]?.avatar;
+            const avatarHtml = uAvatar ? '<img src="' + uAvatar + '">' : escapeHTML(story.user.charAt(0).toUpperCase());
+            div.innerHTML = '<div class="story-ring"><div class="story-avatar">' + avatarHtml + '</div></div><span class="story-name">' + escapeHTML(story.user) + '</span>';
             bar.appendChild(div);
         });
     }
 
-    function openCreateModal() { document.getElementById('create-modal').style.display = 'flex'; }
+    function canSeeRoom(room) {
+        if (room.isPrivate) return room.participants?.includes(currentUsername);
+        if (room.privacy === 'private') {
+            return room.owner === currentUsername || room.admins?.includes(currentUsername) || room.members?.includes(currentUsername);
+        }
+        return true;
+    }
+
+    function renderRoomsLists(query) {
+        const chatList = document.getElementById('chat-list');
+        const chanList = document.getElementById('channels-list');
+        chatList.innerHTML = '';
+        chanList.innerHTML = '';
+
+        Object.values(db.rooms).reverse().forEach(room => {
+            if (!canSeeRoom(room)) return;
+
+            let displayName = room.name;
+            let subText = room.isPrivate ? 'Личный чат' : ((room.privacy === 'private' ? '🔒 Приват • ' : '🌐 Публич. • ') + 'Создатель: ' + room.owner);
+            let badgeText = room.isPrivate ? 'ЛС' : (room.type === 'channel' ? 'Канал' : 'Группа');
+            let avatarContent = displayName.charAt(0).toUpperCase();
+
+            if (room.isPrivate) {
+                const otherUser = room.participants.find(u => u !== currentUsername) || currentUsername;
+                displayName = otherUser === currentUsername ? 'Избранное' : otherUser;
+                const uObj = db.users[otherUser];
+                if (uObj?.status) subText = uObj.status;
+                if (uObj?.avatar) avatarContent = '<img src="' + uObj.avatar + '">';
+                else avatarContent = displayName.charAt(0).toUpperCase();
+            }
+
+            if (query && !displayName.toLowerCase().includes(query) && !room.owner.toLowerCase().includes(query)) return;
+
+            const li = document.createElement('li');
+            li.className = 'chat-item';
+            li.onclick = () => openRoom(room, displayName);
+            li.innerHTML = '<div class="chat-avatar">' + avatarContent + '</div>' +
+                '<div class="chat-info">' +
+                '<div class="chat-name">' + escapeHTML(displayName) + ' <span class="badge">' + badgeText + '</span></div>' +
+                '<div class="chat-desc">' + escapeHTML(subText) + '</div>' +
+                '</div>';
+
+            if (room.type === 'channel' && !room.isPrivate) {
+                chanList.appendChild(li);
+            } else {
+                chatList.appendChild(li);
+            }
+        });
+    }
+
+    function renderUsersList(query) {
+        const uList = document.getElementById('users-list');
+        uList.innerHTML = '';
+        const allUsers = Object.keys(db.users);
+        document.getElementById('users-count').textContent = allUsers.length;
+
+        allUsers.forEach(uName => {
+            if (query && !uName.toLowerCase().includes(query)) return;
+            const uData = db.users[uName];
+            const isMe = uName === currentUsername;
+            const avatarHtml = uData.avatar ? '<img src="' + uData.avatar + '">' : escapeHTML(uName.charAt(0).toUpperCase());
+            const statusText = uData.status || (uData.bio ? uData.bio : '@' + uName);
+
+            const li = document.createElement('li');
+            li.className = 'chat-item';
+            li.onclick = () => startPrivateChat(uName);
+            li.innerHTML = '<div class="chat-avatar" style="background:' + (isMe ? '#10b981' : 'var(--accent)') + ';">' + avatarHtml + '</div>' +
+                '<div class="chat-info">' +
+                '<div class="chat-name">@' + escapeHTML(uName) + (isMe ? ' <span class="badge" style="background:#10b981;">Вы</span>' : '') + '</div>' +
+                '<div class="chat-desc">' + escapeHTML(statusText) + '</div>' +
+                '</div>';
+            uList.appendChild(li);
+        });
+    }
+
+    function startPrivateChat(targetUser) {
+        const pair = [currentUsername, targetUser].sort();
+        const pmId = 'pm_' + pair[0] + '_' + pair[1];
+        if (!db.rooms[pmId]) {
+            db.rooms[pmId] = {
+                id: pmId,
+                name: pair.join(' & '),
+                type: 'group',
+                privacy: 'private',
+                isPrivate: true,
+                participants: pair,
+                owner: currentUsername,
+                admins: pair,
+                members: pair
+            };
+            db.messages[pmId] = new Array();
+            saveLocal();
+            publishData('rooms/' + pmId, db.rooms[pmId]);
+        }
+        const title = targetUser === currentUsername ? 'Избранное' : targetUser;
+        openRoom(db.rooms[pmId], title);
+    }
+
+    function openSettings() {
+        const u = db.users[currentUsername];
+        if (!u) return;
+
+        const days = Math.max(1, Math.floor((Date.now() - (u.createdAt || Date.now())) / 86400000) + 1);
+        document.getElementById('days-badge').textContent = 'Вы с Pressongram: ' + days + ' дн.';
+        document.getElementById('set-username').value = currentUsername;
+        document.getElementById('set-status').value = u.status || '';
+        document.getElementById('set-bio').value = u.bio || '';
+        document.getElementById('set-birth').value = u.birthYear || '';
+        document.getElementById('set-email').value = u.email || '';
+
+        tempAvatarData = u.avatar || '';
+        const prev = document.getElementById('settings-avatar-preview');
+        prev.innerHTML = tempAvatarData ? '<img src="' + tempAvatarData + '">' : escapeHTML(currentUsername.charAt(0).toUpperCase());
+
+        document.getElementById('settings-modal').style.display = 'flex';
+    }
+
+    function handleAvatarSelect(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        compressImage(file, 200, (base64) => {
+            tempAvatarData = base64;
+            document.getElementById('settings-avatar-preview').innerHTML = '<img src="' + base64 + '">';
+        });
+    }
+
+    function saveSettings() {
+        const newName = document.getElementById('set-username').value.trim().replace(/^@/, '');
+        const status = document.getElementById('set-status').value.trim();
+        const bio = document.getElementById('set-bio').value.trim();
+        const birth = document.getElementById('set-birth').value.trim();
+        const email = document.getElementById('set-email').value.trim();
+
+        if (newName.length < 3) {
+            alert('Username должен быть от 3 символов');
+            return;
+        }
+        if (newName !== currentUsername && db.users[newName]) {
+            alert('Этот username уже занят');
+            return;
+        }
+
+        const oldData = db.users[currentUsername];
+        const updatedData = { ...oldData, status, bio, birthYear: birth, email, avatar: tempAvatarData };
+
+        if (newName !== currentUsername) {
+            delete db.users[currentUsername];
+            db.users[newName] = updatedData;
+            currentUsername = newName;
+            localStorage.setItem('pg_active_user', newName);
+        } else {
+            db.users[currentUsername] = updatedData;
+        }
+
+        saveLocal();
+        publishData('users/' + currentUsername, updatedData);
+    function renderUsersList(query) {
+        const uList = document.getElementById('users-list');
+        uList.innerHTML = '';
+        const allUsers = Object.keys(db.users);
+        document.getElementById('users-count').textContent = allUsers.length;
+
+        allUsers.forEach(uName => {
+            if (query && !uName.toLowerCase().includes(query)) return;
+            const uData = db.users[uName];
+            const isMe = uName === currentUsername;
+            const avatarHtml = uData.avatar ? '<img src="' + uData.avatar + '">' : escapeHTML(uName.charAt(0).toUpperCase());
+            const statusText = uData.status || (uData.bio ? uData.bio : '@' + uName);
+
+            const li = document.createElement('li');
+            li.className = 'chat-item';
+            li.onclick = () => startPrivateChat(uName);
+            li.innerHTML = '<div class="chat-avatar" style="background:' + (isMe ? '#10b981' : 'var(--accent)') + ';">' + avatarHtml + '</div>' +
+                '<div class="chat-info">' +
+                '<div class="chat-name">@' + escapeHTML(uName) + (isMe ? ' <span class="badge" style="background:#10b981;">Вы</span>' : '') + '</div>' +
+                '<div class="chat-desc">' + escapeHTML(statusText) + '</div>' +
+                '</div>';
+            uList.appendChild(li);
+        });
+    }
+
+    function startPrivateChat(targetUser) {
+        const pair = [currentUsername, targetUser].sort();
+        const pmId = 'pm_' + pair[0] + '_' + pair[1];
+        if (!db.rooms[pmId]) {
+            db.rooms[pmId] = {
+                id: pmId,
+                name: pair.join(' & '),
+                type: 'group',
+                privacy: 'private',
+                isPrivate: true,
+                participants: pair,
+                owner: currentUsername,
+                admins: pair,
+                members: pair
+            };
+            db.messages[pmId] = new Array();
+            saveLocal();
+            publishData('rooms/' + pmId, db.rooms[pmId]);
+        }
+        const title = targetUser === currentUsername ? 'Избранное' : targetUser;
+        openRoom(db.rooms[pmId], title);
+    }
+
+    function openSettings() {
+        const u = db.users[currentUsername];
+        if (!u) return;
+
+        const days = Math.max(1, Math.floor((Date.now() - (u.createdAt || Date.now())) / 86400000) + 1);
+        document.getElementById('days-badge').textContent = 'Вы с Pressongram: ' + days + ' дн.';
+        document.getElementById('set-username').value = currentUsername;
+        document.getElementById('set-status').value = u.status || '';
+        document.getElementById('set-bio').value = u.bio || '';
+        document.getElementById('set-birth').value = u.birthYear || '';
+        document.getElementById('set-email').value = u.email || '';
+
+        tempAvatarData = u.avatar || '';
+        const prev = document.getElementById('settings-avatar-preview');
+        prev.innerHTML = tempAvatarData ? '<img src="' + tempAvatarData + '">' : escapeHTML(currentUsername.charAt(0).toUpperCase());
+
+        document.getElementById('settings-modal').style.display = 'flex';
+    }
+
+    function handleAvatarSelect(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        compressImage(file, 200, (base64) => {
+            tempAvatarData = base64;
+            document.getElementById('settings-avatar-preview').innerHTML = '<img src="' + base64 + '">';
+        });
+    }
+
+    function saveSettings() {
+        const newName = document.getElementById('set-username').value.trim().replace(/^@/, '');
+        const status = document.getElementById('set-status').value.trim();
+        const bio = document.getElementById('set-bio').value.trim();
+        const birth = document.getElementById('set-birth').value.trim();
+        const email = document.getElementById('set-email').value.trim();
+
+        if (newName.length < 3) {
+            alert('Username должен быть от 3 символов');
+            return;
+        }
+        if (newName !== currentUsername && db.users[newName]) {
+            alert('Этот username уже занят');
+            return;
+        }
+
+        const oldData = db.users[currentUsername];
+        const updatedData = { ...oldData, status, bio, birthYear: birth, email, avatar: tempAvatarData };
+
+        if (newName !== currentUsername) {
+            delete db.users[currentUsername];
+            db.users[newName] = updatedData;
+            currentUsername = newName;
+            localStorage.setItem('pg_active_user', newName);
+        } else {
+            db.users[currentUsername] = updatedData;
+        }
+
+        saveLocal();
+        publishData('users/' + currentUsername, updatedData);
+        closeModal('settings-modal');
+        renderAll();
+    }
+    function renderUsersList(query) {
+        const uList = document.getElementById('users-list');
+        uList.innerHTML = '';
+        const allUsers = Object.keys(db.users);
+        document.getElementById('users-count').textContent = allUsers.length;
+
+        allUsers.forEach(uName => {
+            if (query && !uName.toLowerCase().includes(query)) return;
+            const uData = db.users[uName];
+            const isMe = uName === currentUsername;
+            const avatarHtml = uData.avatar ? '<img src="' + uData.avatar + '">' : escapeHTML(uName.charAt(0).toUpperCase());
+            const statusText = uData.status || (uData.bio ? uData.bio : '@' + uName);
+
+            const li = document.createElement('li');
+            li.className = 'chat-item';
+            li.onclick = () => startPrivateChat(uName);
+            li.innerHTML = '<div class="chat-avatar" style="background:' + (isMe ? '#10b981' : 'var(--accent)') + ';">' + avatarHtml + '</div>' +
+                '<div class="chat-info">' +
+                '<div class="chat-name">@' + escapeHTML(uName) + (isMe ? ' <span class="badge" style="background:#10b981;">Вы</span>' : '') + '</div>' +
+                '<div class="chat-desc">' + escapeHTML(statusText) + '</div>' +
+
+
+
+ivate) {
+                  function openCreateModal() { document.getElementById('create-modal').style.display = 'flex'; }
     function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
     function createChat() {
         const name = document.getElementById('new-chat-name').value.trim();
         const type = document.getElementById('new-chat-type').value;
+        const privacy = document.getElementById('new-chat-privacy').value;
         if (!name) return;
 
-        const roomId = 'r_' + Date.now();
-        db.rooms[roomId] = { id: roomId, name: name, type: type, owner: currentUsername };
-        db.messages[roomId] = [];
-        saveDB();
+        const rId = 'r_' + Date.now();
+        const roomObj = {
+            id: rId,
+            name: name,
+            type: type,
+            privacy: privacy,
+            owner: currentUsername,
+            admins: [currentUsername],
+            members: [currentUsername]
+        };
+        db.rooms[rId] = roomObj;
+        db.messages[rId] = new Array();
+        saveLocal();
+        publishData('rooms/' + rId, roomObj);
         renderAll();
 
         document.getElementById('new-chat-name').value = '';
         closeModal('create-modal');
-        switchTab('chats');
     }
 
-    function openRoom(room) {
+    function isUserAdmin(room) {
+        return room.owner === currentUsername || (room.admins && room.admins.includes(currentUsername));
+    }
+
+    function openRoom(room, customTitle) {
         currentRoomId = room.id;
-        document.getElementById('room-title').textContent = getRoomDisplayName(room);
-        
-        let sub = 'Группа';
-        if (room.type === 'channel') sub = 'Канал • Админ: ' + room.owner;
-        if (room.type === 'private') sub = 'Личный чат';
-        document.getElementById('room-sub').textContent = sub;
-        
+        document.getElementById('plus-menu').style.display = 'none';
+        document.getElementById('room-title').textContent = customTitle || room.name;
+        document.getElementById('room-sub').textContent = room.isPrivate
+            ? (db.users[customTitle]?.status || 'Личный чат')
+            : ((room.privacy === 'private' ? '🔒 Приват • ' : '') + (room.type === 'channel' ? 'Канал' : 'Группа'));
+        document.getElementById('room-manage-btn').style.display = room.isPrivate ? 'none' : 'inline-block';
         document.getElementById('room-screen').style.display = 'flex';
 
         const form = document.getElementById('msg-form');
         const banner = document.getElementById('readonly-banner');
-        if (room.type === 'channel' && room.owner !== currentUsername) {
+        if (room.type === 'channel' && !isUserAdmin(room)) {
             form.style.display = 'none';
             banner.style.display = 'block';
         } else {
@@ -559,37 +852,137 @@
         renderRoomMessages(room.id);
     }
 
-    function renderRoomMessages(roomId) {
-        const messages = document.getElementById('messages');
-        messages.innerHTML = '';
-        const list = db.messages[roomId] || [];
-        list.forEach(data => {
-            const li = document.createElement('li');
-            li.className = 'msg' + (data.user === currentUsername ? ' mine' : '');
+    function openRoomInfo() {
+        const room = db.rooms[currentRoomId];
+        if (!room || room.isPrivate) return;
+        document.getElementById('manage-title').textContent = room.name;
+        const amIAdmin = isUserAdmin(room);
+        document.getElementById('add-member-box').style.display = amIAdmin ? 'flex' : 'none';
+        renderMembersList(room);
+        document.getElementById('manage-modal').style.display = 'flex';
+    }
 
-            const authorDiv = document.createElement('div');
-            authorDiv.className = 'author';
-            authorDiv.textContent = data.user;
+    function renderMembersList(room) {
+        const box = document.getElementById('members-list');
+        box.innerHTML = '';
+        const amIAdmin = isUserAdmin(room);
+        const allMembers = Array.from(new Set([room.owner].concat(room.admins || []).concat(room.members || []))).filter(u => u && u !== 'Система');
 
-            const textDiv = document.createElement('div');
-            textDiv.textContent = data.text;
+        allMembers.forEach(u => {
+            const isOwner = u === room.owner;
+            const isAdm = isOwner || (room.admins && room.admins.includes(u));
+            const row = document.createElement('div');
+            row.className = 'member-row';
 
-            const timeDiv = document.createElement('div');
-            timeDiv.className = 'time';
-            timeDiv.textContent = data.time;
+            let roleBadge = isOwner ? '<span class="badge">Создатель</span>' : (isAdm ? '<span class="badge">Админ</span>' : '');
+            let actionsHtml = '';
 
-            li.appendChild(authorDiv);
-            li.appendChild(textDiv);
-            li.appendChild(timeDiv);
-            messages.appendChild(li);
+            if (amIAdmin && !isOwner && u !== currentUsername) {
+                const adminBtnText = isAdm ? 'Снять админа' : 'Дать админа';
+                actionsHtml = '<div class="member-actions">' +
+                    '<button class="mini-btn admin" onclick="toggleAdminRole(\'' + u + '\')">' + adminBtnText + '</button>' +
+                    '<button class="mini-btn kick" onclick="removeMemberFromRoom(\'' + u + '\')">Удалить</button>' +
+                    '</div>';
+            }
+
+            row.innerHTML = '<div><strong>@' + escapeHTML(u) + '</strong> ' + roleBadge + '</div>' + actionsHtml;
+            box.appendChild(row);
         });
-        messages.scrollTop = messages.scrollHeight;
+    }
+
+    function addMemberToRoom() {
+        const room = db.rooms[currentRoomId];
+        if (!room || !isUserAdmin(room)) return;
+        const target = document.getElementById('add-member-input').value.trim().replace(/^@/, '');
+        if (!target) return;
+        if (!db.users[target]) {
+            alert('Пользователь @' + target + ' не найден');
+            return;
+        }
+        if (!room.members) room.members = new Array();
+        if (!room.members.includes(target)) room.members.push(target);
+        saveLocal();
+        publishData('rooms/' + room.id, room);
+        document.getElementById('add-member-input').value = '';
+        renderMembersList(room);
+    }
+
+    function toggleAdminRole(targetUser) {
+        const room = db.rooms[currentRoomId];
+        if (!room || !isUserAdmin(room)) return;
+        if (!room.admins) room.admins = [room.owner];
+        if (room.admins.includes(targetUser)) {
+            room.admins = room.admins.filter(u => u !== targetUser);
+        } else {
+            room.admins.push(targetUser);
+        }
+        saveLocal();
+        publishData('rooms/' + room.id, room);
+        renderMembersList(room);
+    }
+
+    function removeMemberFromRoom(targetUser) {
+        const room = db.rooms[currentRoomId];
+        if (!room || !isUserAdmin(room)) return;
+        room.members = (room.members || []).filter(u => u !== targetUser);
+        room.admins = (room.admins || []).filter(u => u !== targetUser);
+        saveLocal();
+        publishData('rooms/' + room.id, room);
+        renderMembersList(room);
     }
 
     function closeRoom() {
         document.getElementById('room-screen').style.display = 'none';
+        document.getElementById('plus-menu').style.display = 'none';
         currentRoomId = null;
-        renderAll();
+    }
+
+    function togglePlusMenu() {
+        const menu = document.getElementById('plus-menu');
+        menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function triggerPhoto() {
+        document.getElementById('plus-menu').style.display = 'none';
+        document.getElementById('photo-input').click();
+    }
+
+    function handlePhotoSelect(event) {
+        const file = event.target.files[0];
+        if (!file || !currentRoomId) return;
+        compressImage(file, 650, (base64) => pushMessage({ image: base64, text: '' }));
+        event.target.value = '';
+    }
+
+    let mediaRecorder = null;
+    let audioChunks = new Array();
+    async function toggleVoiceRecord() {
+        const btn = document.getElementById('voice-menu-btn');
+        if (!mediaRecorder || mediaRecorder.state === 'inactive') {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = new Array();
+                mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(audioChunks, { type: 'audio/webm' });
+                    const reader = new FileReader();
+                    reader.onloadend = () => pushMessage({ audio: reader.result, text: '' });
+                    reader.readAsDataURL(blob);
+                    stream.getTracks().forEach(t => t.stop());
+                };
+                mediaRecorder.start();
+                btn.textContent = '⏹️ Остановить и отправить';
+                btn.style.color = '#ef4444';
+            } catch (err) {
+                alert('Нет доступа к микрофону.');
+            }
+        } else {
+            mediaRecorder.stop();
+            btn.textContent = '🎤 Записать голосовое';
+            btn.style.color = 'var(--text-main)';
+            document.getElementById('plus-menu').style.display = 'none';
+        }
     }
 
     function sendMessage(event) {
@@ -597,25 +990,135 @@
         const input = document.getElementById('messageText');
         const text = input.value.trim();
         if (!text || !currentRoomId) return;
-
-        const now = new Date();
-        const time = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
-        
-        if (!db.messages[currentRoomId]) db.messages[currentRoomId] = [];
-        db.messages[currentRoomId].push({ user: currentUsername, text: text, time: time });
-        saveDB();
-        renderRoomMessages(currentRoomId);
+        pushMessage({ text: text });
         input.value = '';
     }
 
-    function addStory() {
-        const text = prompt("Напишите текст для вашей истории (видна 24 часа):");
-        if (!text || !text.trim()) return;
+    function pushMessage(extra) {
+        const now = new Date();
+        const time = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+        const msgId = 'm_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4);
 
-        db.stories.unshift({ user: currentUsername, text: text.trim(), timestamp: Date.now() });
-        saveDB();
-        renderAll();
+        const msgObj = {
+            id: msgId,
+            user: currentUsername,
+            time: time,
+            timestamp: Date.now(),
+            edited: false,
+            ...extra
+        };
+
+        if (!db.messages[currentRoomId]) db.messages[currentRoomId] = new Array();
+        db.messages[currentRoomId].push(msgObj);
+        saveLocal();
+        publishData('msgs/' + currentRoomId + '/' + msgId, msgObj);
+        renderRoomMessages(currentRoomId);
+    }
+
+    function editMyMessage(msg) {
+        if (msg.user !== currentUsername || !msg.text) return;
+        const updatedText = prompt('Редактировать сообщение:', msg.text);
+        if (updatedText !== null && updatedText.trim() !== '' && updatedText !== msg.text) {
+            msg.text = updatedText.trim();
+            msg.edited = true;
+            saveLocal();
+            publishData('msgs/' + currentRoomId + '/' + msg.id, msg);
+            renderRoomMessages(currentRoomId);
+        }
+    }
+
+    function renderRoomMessages(roomId) {
+        const messages = document.getElementById('messages');
+        messages.innerHTML = '';
+        const list = db.messages[roomId] || new Array();
+
+        list.forEach(data => {
+            const li = document.createElement('li');
+            const isMine = data.user === currentUsername;
+            li.className = 'msg' + (isMine ? ' mine' : '');
+            if (isMine && data.text) {
+                li.onclick = () => editMyMessage(data);
+            }
+                const authorDiv = document.createElement('div');
+            authorDiv.className = 'author';
+            authorDiv.textContent = data.user;
+            li.appendChild(authorDiv);
+
+            if (data.image) {
+                const imgEl = document.createElement('img');
+                imgEl.className = 'chat-photo';
+                imgEl.src = data.image;
+                imgEl.onclick = (e) => { e.stopPropagation(); viewFullPhoto(data.image); };
+                li.appendChild(imgEl);
+            }
+            if (data.audio) {
+                const audEl = document.createElement('audio');
+                audEl.controls = true;
+                audEl.src = data.audio;
+                audEl.onclick = (e) => e.stopPropagation();
+                li.appendChild(audEl);
+            }
+            if (data.text) {
+                const txtDiv = document.createElement('div');
+                txtDiv.textContent = data.text;
+                li.appendChild(txtDiv);
+            }
+
+            const timeDiv = document.createElement('div');
+            timeDiv.className = 'time';
+            timeDiv.textContent = (data.edited ? 'изм. ' : '') + data.time;
+            li.appendChild(timeDiv);
+
+            messages.appendChild(li);
+        });
+        messages.scrollTop = messages.scrollHeight;
+    }
+
+    function viewFullPhoto(src) {
+        document.getElementById('full-photo').src = src;
+        document.getElementById('photo-modal').style.display = 'flex';
+    }
+
+    function addStory() {
+        const text = prompt('Текст для вашей истории (видна всем 24 часа):');
+        if (!text || !text.trim()) return;
+        const sId = 's_' + Date.now() + '_' + currentUsername;
+        const storyObj = { id: sId, user: currentUsername, text: text.trim(), timestamp: Date.now() };
+        db.stories.unshift(storyObj);
+        saveLocal();
+        publishData('stories/' + sId, storyObj);
+        renderStories();
+    }
+
+    function compressImage(file, maxSize, callback) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                let w = img.width, h = img.height;
+                if (w > h && w > maxSize) { h *= maxSize / w; w = maxSize; }
+                else if (h > maxSize) { w *= maxSize / h; h = maxSize; }
+                canvas.width = w;
+                canvas.height = h;
+                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                callback(canvas.toDataURL('image/jpeg', 0.72));
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function escapeHTML(str) {
+        return String(str).replace(/[&<>'"]/g, tag => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+        }[tag]));
     }
 </script>
 </body>
 </html>
+
+
+
+
+  
