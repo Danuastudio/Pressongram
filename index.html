@@ -103,7 +103,6 @@
 
         #room-screen { position: absolute; inset: 0; background: var(--bg-panel); z-index: 20; display: none; flex-direction: column; height: 100%; }
         
-        /* Плашка закрепленного сообщения */
         .pinned-bar {
             display: none;
             align-items: center;
@@ -272,7 +271,7 @@
         <div class="search-bar-wrap">
             <div class="search-input-box">
                 <span style="color: var(--text-muted); font-size: 15px;">🔍</span>
-                <input type="text" id="global-search" placeholder="Поиск людей по @логину или имени..." oninput="handleGlobalSearch(this.value)" autocomplete="off">
+                <input type="text" id="global-search" placeholder="Поиск или выбор из всех аккаунтов..." oninput="handleGlobalSearch(this.value)" onfocus="handleGlobalSearch(this.value)" autocomplete="off">
                 <button class="search-clear" id="search-clear-btn" onclick="clearGlobalSearch()">✕</button>
             </div>
             <div class="search-results-dropdown" id="search-dropdown"></div>
@@ -313,7 +312,6 @@
             </div>
         </div>
 
-        <!-- Плашка закрепленного сообщения -->
         <div class="pinned-bar" id="pinned-bar" onclick="scrollToPinnedMessage()">
             <div class="pinned-bar-left">
                 <div style="overflow: hidden;">
@@ -328,791 +326,306 @@
 
         <form class="input-area" id="msg-form" onsubmit="sendMessage(event)">
             <div class="input-wrapper">
-                <input type="text" id="messageText" autocomplete="off" placeholder="Написать сообщение...">
+                <input type="text" id="msg-input" placeholder="Сообщение..." autocomplete="off" required>
             </div>
             <button type="submit" class="send-btn" title="Отправить">➤</button>
         </form>
-        <div class="readonly-banner" id="readonly-banner">Это официальный канал Danuastudio. Писать может только владелец.</div>
+        <div class="readonly-banner" id="readonly-banner">📢 Это канал. Писать может только владелец.</div>
     </div>
 </div>
 
-<!-- Настройки профиля -->
-<div class="modal" id="settings-modal">
+<!-- Модальное окно создания чата -->
+<div class="modal" id="create-modal" onclick="if(event.target===this) closeModals()">
     <div class="modal-card">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="margin: 0;">⚙️ Профиль и оформление</h3>
-            <button class="icon-btn" style="color: var(--text-muted);" onclick="closeModal('settings-modal')">✕</button>
-        </div>
-        <label>Отображаемое имя</label>
-        <input type="text" id="set-display-name" placeholder="Ваше имя">
-        <label>О себе</label>
-        <textarea id="set-bio" placeholder="Информация о вас..."></textarea>
-        <label>Цвет интерфейса</label>
-        <div class="color-swatches">
-            <div class="color-swatch" style="background: #3b82f6;" onclick="selectAccentColor('#3b82f6')"></div>
-            <div class="color-swatch" style="background: #10b981;" onclick="selectAccentColor('#10b981')"></div>
-            <div class="color-swatch" style="background: #8b5cf6;" onclick="selectAccentColor('#8b5cf6')"></div>
-            <div class="color-swatch" style="background: #f59e0b;" onclick="selectAccentColor('#f59e0b')"></div>
-            <div class="color-swatch" style="background: #ec4899;" onclick="selectAccentColor('#ec4899')"></div>
-        </div>
-        <label>Обои чата</label>
-        <div class="bg-presets">
-            <div class="bg-preset" style="background: #eef2f6;" onclick="selectBgPreset('#eef2f6')">Туман</div>
-            <div class="bg-preset" style="background: #dbeafe;" onclick="selectBgPreset('#dbeafe')">Небо</div>
-            <div class="bg-preset" style="background: #dcfce7;" onclick="selectBgPreset('#dcfce7')">Шалфей</div>
-            <div class="bg-preset" style="background: #f3e8ff;" onclick="selectBgPreset('#f3e8ff')">Лаванда</div>
-            <div class="bg-preset" style="background: #ffedd5;" onclick="selectBgPreset('#ffedd5')">Персик</div>
-            <div class="bg-preset dark-text" style="background: #0f172a;" onclick="selectBgPreset('#0f172a')">Ночь</div>
-        </div>
-        <button class="btn-primary" style="max-width: 100%;" onclick="saveSettings()">Сохранить</button>
-    </div>
-</div>
-
-<!-- Создание группы или канала -->
-<div class="modal" id="create-modal">
-    <div class="modal-card">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="margin: 0;">Создать чат</h3>
-            <button class="icon-btn" style="color: var(--text-muted);" onclick="closeModal('create-modal')">✕</button>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="margin:0;">Создать чат</h3>
+            <button class="unpin-btn" onclick="closeModals()">✕</button>
         </div>
         <label>Название</label>
-        <input type="text" id="new-room-name" placeholder="Например: Игровой чат">
+        <input type="text" id="new-room-name" placeholder="Например: Болталка">
         <label>Тип</label>
         <select id="new-room-type">
             <option value="group">👥 Группа (пишут все)</option>
             <option value="channel">📢 Канал (пишете только вы)</option>
         </select>
-        <button class="btn-primary" style="max-width: 100%;" onclick="createRoom()">Создать</button>
+        <button class="btn-primary" style="max-width:100%;" onclick="createRoom()">Создать</button>
     </div>
 </div>
 
-<!-- Профиль пользователя -->
-<div class="modal" id="user-profile-modal">
+<!-- Модальное окно настроек -->
+<div class="modal" id="settings-modal" onclick="if(event.target===this) closeModals()">
     <div class="modal-card">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="margin: 0;">Профиль</h3>
-            <button class="icon-btn" style="color: var(--text-muted);" onclick="closeModal('user-profile-modal')">✕</button>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="margin:0;">⚙️ Профиль и оформление</h3>
+            <button class="unpin-btn" onclick="closeModals()">✕</button>
+        </div>
+        <label>Отображаемое имя</label>
+        <input type="text" id="set-name" placeholder="Ваше имя">
+        <label>О себе</label>
+        <textarea id="set-bio" placeholder="Расскажите о себе..."></textarea>
+        <label>Цвет интерфейса</label>
+        <div class="color-swatches" id="color-swatches">
+            <div class="color-swatch" style="background:#3b82f6;" onclick="setAccent('#3b82f6')"></div>
+            <div class="color-swatch" style="background:#10b981;" onclick="setAccent('#10b981')"></div>
+            <div class="color-swatch" style="background:#8b5cf6;" onclick="setAccent('#8b5cf6')"></div>
+            <div class="color-swatch" style="background:#f59e0b;" onclick="setAccent('#f59e0b')"></div>
+            <div class="color-swatch" style="background:#ef4444;" onclick="setAccent('#ef4444')"></div>
+        </div>
+        <label>Обои чата</label>
+        <div class="bg-presets">
+            <div class="bg-preset" style="background:#eef2f6;" onclick="setWallpaper('#eef2f6')">Туман</div>
+            <div class="bg-preset" style="background:#e0f2fe;" onclick="setWallpaper('#e0f2fe')">Небо</div>
+            <div class="bg-preset" style="background:#dcfce7;" onclick="setWallpaper('#dcfce7')">Шалфей</div>
+            <div class="bg-preset" style="background:#f3e8ff;" onclick="setWallpaper('#f3e8ff')">Лаванда</div>
+            <div class="bg-preset" style="background:#ffedd5;" onclick="setWallpaper('#ffedd5')">Персик</div>
+            <div class="bg-preset dark-text" style="background:#0f172a;" onclick="setWallpaper('#0f172a')">Ночь</div>
+        </div>
+        <button class="btn-primary" style="max-width:100%;" onclick="saveSettings()">Сохранить</button>
+    </div>
+</div>
+
+<!-- Модальное окно профиля собеседника -->
+<div class="modal" id="profile-modal" onclick="if(event.target===this) closeModals()">
+    <div class="modal-card">
+        <div style="display:flex; justify-content:flex-end;">
+            <button class="unpin-btn" onclick="closeModals()">✕</button>
         </div>
         <div class="profile-card-header">
             <div class="profile-big-avatar" id="prof-avatar">A</div>
-            <div style="font-size: 18px; font-weight: bold; display: flex; align-items: center;" id="prof-name">Имя</div>
-            <div style="font-size: 13px; color: var(--text-muted);" id="prof-login">@login</div>
+            <div style="font-size:18px; font-weight:bold;" id="prof-name">Имя</div>
+            <div style="font-size:13px; color:var(--text-muted);" id="prof-login">@login</div>
         </div>
         <label>О себе</label>
         <div class="profile-bio-box" id="prof-bio">Пользователь пока не добавил описание.</div>
-        <button class="btn-primary" style="max-width: 100%;" id="prof-msg-btn">Написать сообщение</button>
+        <button class="btn-primary" style="max-width:100%;" id="prof-msg-btn">Написать сообщение</button>
     </div>
 </div>
 
-<!-- Просмотр истории -->
-<div class="modal" id="story-modal" onclick="closeModal('story-modal')">
-    <div class="story-viewer" onclick="event.stopPropagation()">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-            <strong id="story-author">Автор</strong>
-            <button class="icon-btn" onclick="closeModal('story-modal')">✕</button>
+<!-- Модальное окно создания истории (с фото и текстом) -->
+<div class="modal" id="add-story-modal" onclick="if(event.target===this) closeModals()">
+    <div class="modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="margin:0;">Новая история</h3>
+            <button class="unpin-btn" onclick="closeModals()">✕</button>
         </div>
-        <div class="story-text" id="story-content">Текст истории</div>
-        <div style="font-size: 12px; opacity: 0.8; text-align: center;">Pressongram Stories</div>
+        <label>Фотография (необязательно)</label>
+        <input type="file" id="story-photo-input" accept="image/*" onchange="previewStoryPhoto(this)" style="font-size:13px; color:var(--text-main);">
+        <div id="story-photo-preview-wrap" style="display:none; position:relative; margin-top:4px;">
+            <img id="story-photo-preview" src="" style="width:100%; max-height:180px; object-fit:cover; border-radius:12px;">
+            <button type="button" onclick="clearStoryPhoto()" style="position:absolute; top:6px; right:6px; background:rgba(0,0,0,0.65); color:#fff; border:none; border-radius:50%; width:26px; height:26px; cursor:pointer;">✕</button>
+        </div>
+        <label>Текст или подпись к фото</label>
+        <textarea id="story-text-input" placeholder="Что нового?"></textarea>
+        <button class="btn-primary" style="max-width:100%;" onclick="publishStory()">Опубликовать на 24 часа</button>
+    </div>
+</div>
+
+<!-- Просмотр историй -->
+<div class="modal" id="story-modal" onclick="if(event.target===this) closeModals()">
+    <div class="story-viewer" style="position:relative; overflow:hidden;">
+        <div style="display:flex; justify-content:space-between; align-items:center; z-index:2;">
+            <strong id="story-author">Автор</strong>
+            <button class="icon-btn" onclick="closeModals()">✕</button>
+        </div>
+        <div style="margin:auto; display:flex; flex-direction:column; align-items:center; gap:12px; width:100%; max-height:78%; overflow-y:auto; z-index:2;">
+            <img id="story-view-img" src="" style="display:none; max-width:100%; max-height:300px; border-radius:14px; object-fit:contain; box-shadow:0 6px 20px rgba(0,0,0,0.3);">
+            <div class="story-text" id="story-content" style="margin:0; font-size:19px;"></div>
+        </div>
+        <div style="text-align:center; font-size:12px; opacity:0.8; z-index:2;">Pressongram Stories</div>
     </div>
 </div>
 
 <script>
-    const peers = [
-        'https://gun-manhattan.herokuapp.com/gun',
-        'https://relay.peer.ooo/gun',
-        'https://gun-us.herokuapp.com/gun'
-    ];
-    const gun = Gun({ peers: peers, localStorage: true });
-    const APP_NS = 'pressongram_v3_official';
-    const db = gun.get(APP_NS);
+    const gun = Gun({
+        peers: [
+            'https://gun-manhattan.herokuapp.com/gun',
+            'https://gun-us.herokuapp.com/gun',
+            'https://peer.wallie.io/gun'
+        ]
+    });
 
-    const OFFICIAL_LOGIN = 'danuastudio';
-    const OFFICIAL_CHANNEL_ID = 'official_danuastudio_channel';
+    const appDB = gun.get('pressongram_v1_network');
+    const usersDB = appDB.get('users');
+    const roomsDB = appDB.get('rooms');
+    const storiesDB = appDB.get('stories');
 
-    let currentUser = null;
-    let currentRoom = null;
-    let activeMsgListener = null;
-    let activePinListener = null;
-    let currentPinnedMsgId = null;
+    let currentUser = localStorage.getItem('pg_user') || null;
+    let currentRoomId = null;
+    let currentRoomData = null;
+    let activeRoomListener = null;
+    let renderedMsgIds = new Set();
+    let allUsersCache = {};
+    let allRoomsCache = {};
+    let compressedStoryImage = null;
 
-    const usersCache = {};
-    const roomsCache = {};
-    const storiesCache = {};
-
-    function isVerifiedUser(login) {
-        return (login || '').trim().toLowerCase() === OFFICIAL_LOGIN;
-    }
-
-    function verifiedBadgeHTML(loginOrFlag) {
-        if (loginOrFlag === true || isVerifiedUser(loginOrFlag)) {
-            return '<span class="verified-icon" title="Официально подтверждено">✓</span>';
+    roomsDB.get('official_danuastudio').once((data) => {
+        if (!data) {
+            roomsDB.get('official_danuastudio').put({
+                id: 'official_danuastudio',
+                name: 'Danuastudio Official',
+                type: 'channel',
+                owner: 'Danuastudio',
+                official: true,
+                desc: 'Это официальный канал Danuastudio. Писать может только владелец.'
+            });
         }
-        return '';
-    }
+    });
 
-    function canManageRoom(room) {
-        if (!currentUser || !room) return false;
-        if (room.id === OFFICIAL_CHANNEL_ID) return isVerifiedUser(currentUser.login);
-        if (room.type === 'channel') return room.owner === currentUser.login;
-        return isVerifiedUser(currentUser.login) || room.owner === currentUser.login;
-    }
+    window.addEventListener('DOMContentLoaded', () => {
+        applySavedAppearance();
+        if (currentUser) enterApp();
 
-    function ensureOfficialChannel() {
-        const officialRoom = {
-            id: OFFICIAL_CHANNEL_ID,
-            name: 'Danuastudio',
-            type: 'channel',
-            owner: OFFICIAL_LOGIN,
-            verified: true,
-            pinned: true,
-            desc: 'Официальный канал Danuastudio • Новости и анонсы'
-        };
-        roomsCache[OFFICIAL_CHANNEL_ID] = officialRoom;
-        db.get('rooms').get(OFFICIAL_CHANNEL_ID).put(officialRoom);
-
-        if (!roomsCache['general_chat']) {
-            const genRoom = {
-                id: 'general_chat',
-                name: 'Общий чат',
-                type: 'group',
-                owner: 'system',
-                verified: false,
-                pinned: false,
-                desc: 'Общение всех участников Pressongram'
-            };
-            roomsCache['general_chat'] = genRoom;
-            db.get('rooms').get('general_chat').put(genRoom);
-        }
-    }
+        document.addEventListener('click', (e) => {
+            const wrap = document.querySelector('.search-bar-wrap');
+            if (wrap && !wrap.contains(e.target)) {
+                document.getElementById('search-dropdown').style.display = 'none';
+            }
+        });
+    });
 
     function handleAuth(mode) {
-        const rawLogin = document.getElementById('auth-user').value.trim();
-        const pass = document.getElementById('auth-pass').value.trim();
+        const loginInput = document.getElementById('auth-user').value.trim().replace(/^@/, '');
+        const passInput = document.getElementById('auth-pass').value.trim();
         const statusEl = document.getElementById('auth-status');
 
-        if (rawLogin.length < 3) {
-            statusEl.textContent = 'Логин должен быть не короче 3 символов';
-            return;
-        }
-        if (pass.length < 4) {
-            statusEl.textContent = 'Пароль должен быть не короче 4 символов';
+        if (!loginInput || passInput.length < 4) {
+            statusEl.textContent = 'Введите логин и пароль (минимум 4 символа).';
             return;
         }
 
-        const loginKey = rawLogin.toLowerCase();
-        statusEl.style.color = '#3b82f6';
-        statusEl.textContent = 'Мгновенный вход...';
+        statusEl.style.color = 'var(--text-muted)';
+        statusEl.textContent = 'Подключение к сети...';
 
-        const localUsers = JSON.parse(localStorage.getItem('pg_local_users') || '{}');
-
-        if (mode === 'register') {
-            if (localUsers[loginKey] && localUsers[loginKey].pass !== pass) {
-                statusEl.style.color = '#ef4444';
-                statusEl.textContent = 'Этот логин уже занят другим паролем';
-                return;
-            }
-            const userObj = {
-                login: loginKey,
-                displayName: isVerifiedUser(loginKey) ? 'Danuastudio' : rawLogin,
-                pass: pass,
-                bio: isVerifiedUser(loginKey) ? 'Официальный аккаунт разработчика Danuastudio' : '',
-                verified: isVerifiedUser(loginKey),
-                accent: '#3b82f6',
-                bg: ''
-            };
-            localUsers[loginKey] = userObj;
-            localStorage.setItem('pg_local_users', JSON.stringify(localUsers));
-            
-            db.get('users').get(loginKey).put({
-                login: userObj.login,
-                displayName: userObj.displayName,
-                pass: userObj.pass,
-                bio: userObj.bio,
-                verified: userObj.verified
-            });
-
-            completeLogin(userObj);
-        } else {
-            if (localUsers[loginKey]) {
-                if (localUsers[loginKey].pass !== pass) {
+        usersDB.get(loginInput).once((userData) => {
+            if (mode === 'register') {
+                if (userData && userData.pass) {
                     statusEl.style.color = '#ef4444';
-                    statusEl.textContent = 'Неверный пароль';
+                    statusEl.textContent = 'Этот логин уже занят!';
                     return;
                 }
-                completeLogin(localUsers[loginKey]);
-                return;
-            }
-
-            let resolved = false;
-            const fastTimeout = setTimeout(() => {
-                if (!resolved) {
-                    resolved = true;
-                    statusEl.style.color = '#ef4444';
-                    statusEl.textContent = 'Аккаунт не найден. Нажмите «Создать новый аккаунт»';
-                }
-            }, 1200);
-
-            db.get('users').get(loginKey).once((data) => {
-                if (resolved) return;
-                clearTimeout(fastTimeout);
-                resolved = true;
-                if (!data || !data.login) {
-                    statusEl.style.color = '#ef4444';
-                    statusEl.textContent = 'Аккаунт не найден. Нажмите «Создать новый аккаунт»';
-                    return;
-                }
-                if (data.pass !== pass) {
-                    statusEl.style.color = '#ef4444';
-                    statusEl.textContent = 'Неверный пароль';
-                    return;
-                }
-                const userObj = {
-                    login: data.login,
-                    displayName: data.displayName || rawLogin,
-                    pass: data.pass,
-                    bio: data.bio || '',
-                    verified: isVerifiedUser(data.login) || !!data.verified,
-                    accent: '#3b82f6',
-                    bg: ''
+                const newUser = {
+                    login: loginInput,
+                    pass: passInput,
+                    name: loginInput,
+                    bio: '',
+                    verified: loginInput.toLowerCase() === 'danuastudio'
                 };
-                localUsers[loginKey] = userObj;
-                localStorage.setItem('pg_local_users', JSON.stringify(localUsers));
-                completeLogin(userObj);
-            });
-        }
-    }
-
-    function completeLogin(userObj) {
-        userObj.verified = isVerifiedUser(userObj.login);
-        currentUser = userObj;
-        localStorage.setItem('pg_session', JSON.stringify(currentUser));
-        document.getElementById('auth-screen').style.display = 'none';
-        document.getElementById('auth-status').textContent = '';
-
-        updateHeaderUser();
-        applyUserAppearance();
-        ensureOfficialChannel();
-        startRealtimeSync();
-        renderChats();
-    }
-
-    function updateHeaderUser() {
-        if (!currentUser) return;
-        const label = document.getElementById('current-user-label');
-        label.innerHTML = `${escapeHTML(currentUser.displayName)} ${verifiedBadgeHTML(currentUser.login)} <span style="opacity:0.75; margin-left:4px;">@${escapeHTML(currentUser.login)}</span>`;
-    }
-
-    function applyUserAppearance() {
-        if (!currentUser) return;
-        if (currentUser.accent) {
-            document.documentElement.style.setProperty('--accent', currentUser.accent);
-            document.documentElement.style.setProperty('--bg-header', currentUser.accent);
-        }
-        if (currentUser.bg) {
-            document.getElementById('messages').style.backgroundColor = currentUser.bg;
-        }
+                usersDB.get(loginInput).put(newUser, () => {
+                    currentUser = loginInput;
+                    localStorage.setItem('pg_user', currentUser);
+                    enterApp();
+                });
+            } else {
+                if (!userData || !userData.pass) {
+                    statusEl.style.color = '#ef4444';
+                    statusEl.textContent = 'Аккаунт не найден. Нажмите «Создать новый аккаунт».';
+                    return;
+                }
+                if (userData.pass !== passInput) {
+                    statusEl.style.color = '#ef4444';
+                    statusEl.textContent = 'Неверный пароль!';
+                    return;
+                }
+                currentUser = loginInput;
+                localStorage.setItem('pg_user', currentUser);
+                enterApp();
+            }
+        });
     }
 
     function logout() {
-        localStorage.removeItem('pg_session');
-        currentUser = null;
-        document.getElementById('auth-screen').style.display = 'flex';
+        localStorage.removeItem('pg_user');
+        location.reload();
     }
 
-    function startRealtimeSync() {
-        db.get('users').map().on((data, key) => {
-            if (!data || !data.login) return;
-            usersCache[key] = {
-                login: data.login,
-                displayName: data.displayName || data.login,
-                bio: data.bio || '',
-                verified: isVerifiedUser(data.login) || !!data.verified
-            };
-            renderUsers();
-        });
-
-        db.get('rooms').map().on((data, key) => {
-            if (!data || !data.name) return;
-            roomsCache[key] = {
-                id: key,
-                name: data.name,
-                type: data.type || 'group',
-                owner: data.owner || '',
-                verified: key === OFFICIAL_CHANNEL_ID || !!data.verified,
-                pinned: key === OFFICIAL_CHANNEL_ID || !!data.pinned,
-                desc: data.desc || (data.type === 'channel' ? 'Канал' : 'Группа')
-            };
-            renderChats();
-        });
-
-        db.get('stories').map().on((data, key) => {
-            if (!data || !data.text) return;
-            storiesCache[key] = data;
-            renderStories();
-        });
+    function enterApp() {
+        document.getElementById('auth-screen').style.display = 'none';
+        document.getElementById('current-user-label').textContent = '@' + currentUser;
+        subscribeToUsers();
+        subscribeToRooms();
+        subscribeToStories();
     }
 
-    function renderChats() {
-        const list = document.getElementById('chat-list');
-        list.innerHTML = '';
-
-        const allRooms = Object.values(roomsCache);
-        allRooms.sort((a, b) => {
-            if (a.id === OFFICIAL_CHANNEL_ID) return -1;
-            if (b.id === OFFICIAL_CHANNEL_ID) return 1;
-            return (a.name || '').localeCompare(b.name || '');
-        });
-
-        allRooms.forEach(room => {
-            if (room.type === 'dm' && currentUser) {
-                const participants = room.id.replace('dm_', '').split('_');
-                if (!participants.includes(currentUser.login)) return;
+    function subscribeToUsers() {
+        usersDB.map().on((user, login) => {
+            if (!user || !user.login) return;
+            allUsersCache[login] = user;
+            renderUsersList();
+            if (document.getElementById('search-dropdown').style.display === 'block') {
+                handleGlobalSearch(document.getElementById('global-search').value);
             }
-
-            const isOfficial = room.id === OFFICIAL_CHANNEL_ID || room.verified;
-            const li = document.createElement('li');
-            li.className = 'chat-item' + (isOfficial ? ' pinned' : '');
-            li.onclick = () => openRoom(room);
-
-            const avatarClass = isOfficial ? 'chat-avatar official-av' : 'chat-avatar';
-            const badgeHTML = isOfficial
-                ? '<span class="badge official-badge">Официальный канал</span>'
-                : `<span class="badge">${room.type === 'channel' ? 'Канал' : 'Группа'}</span>`;
-
-            li.innerHTML = `
-                <div class="${avatarClass}">${escapeHTML((room.name || 'Ч')[0].toUpperCase())}</div>
-                <div class="chat-info">
-                    <div class="chat-name">
-                        <span>${escapeHTML(room.name)}</span>
-                        ${isOfficial ? verifiedBadgeHTML(true) : ''}
-                        ${badgeHTML}
-                    </div>
-                    <div class="chat-desc">${escapeHTML(room.desc || '')}</div>
-                </div>
-            `;
-            list.appendChild(li);
         });
     }
 
-    function renderUsers() {
+    function renderUsersList() {
         const list = document.getElementById('users-list');
-        const allUsers = Object.values(usersCache);
-        document.getElementById('users-count').textContent = allUsers.length;
+        const keys = Object.keys(allUsersCache);
+        document.getElementById('users-count').textContent = keys.length;
         list.innerHTML = '';
 
-        allUsers.sort((a, b) => {
-            if (isVerifiedUser(a.login)) return -1;
-            if (isVerifiedUser(b.login)) return 1;
-            return (a.displayName || '').localeCompare(b.displayName || '');
-        });
-
-        allUsers.forEach(u => {
+        keys.forEach((login) => {
+            const u = allUsersCache[login];
             const li = document.createElement('li');
             li.className = 'chat-item';
-            li.onclick = () => openUserProfile(u);
+            const badge = u.verified ? '<span class="verified-icon">✓</span>' : '';
             li.innerHTML = `
-                <div class="chat-avatar user-av">${escapeHTML((u.displayName || u.login)[0].toUpperCase())}</div>
+                <div class="chat-avatar user-av">${(u.name || login)[0].toUpperCase()}</div>
                 <div class="chat-info">
-                    <div class="chat-name">
-                        <span>${escapeHTML(u.displayName)}</span>
-                        ${verifiedBadgeHTML(u.login)}
-                        <span style="font-size:12px; color:var(--text-muted); font-weight:normal;">@${escapeHTML(u.login)}</span>
-                    </div>
-                    <div class="chat-desc">${escapeHTML(u.bio || 'Нажмите, чтобы открыть профиль')}</div>
+                    <div class="chat-name">${escapeHtml(u.name || login)} ${badge}</div>
+                    <div class="chat-desc">@${escapeHtml(login)} ${u.bio ? '• ' + escapeHtml(u.bio) : ''}</div>
                 </div>
-                <span class="online-pill"></span>
             `;
+            li.onclick = () => openUserProfile(login);
             list.appendChild(li);
         });
     }
 
-    // Закрепление сообщения
-    function pinMessage(msgId, msgText) {
-        if (!currentRoom || !canManageRoom(currentRoom)) return;
-        db.get('pinned').get(currentRoom.id).put({
-            msgId: msgId,
-            text: msgText,
-            ts: Date.now()
-        });
-    }
-
-    function unpinCurrentMessage() {
-        if (!currentRoom || !canManageRoom(currentRoom)) return;
-        db.get('pinned').get(currentRoom.id).put({
-            msgId: '',
-            text: '',
-            ts: Date.now()
-        });
-    }
-
-    function scrollToPinnedMessage() {
-        if (!currentPinnedMsgId) return;
-        const el = document.getElementById('msg_' + currentPinnedMsgId);
-        if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            el.classList.add('highlight-pin');
-            setTimeout(() => el.classList.remove('highlight-pin'), 1600);
-        }
-    }
-
-    // Удаление сообщения в реальном времени для всех пользователей
-    function deleteMessage(msgId) {
-        if (!currentRoom) return;
-        if (!confirm('Удалить это сообщение для всех?')) return;
-
-        db.get('messages').get(currentRoom.id).get(msgId).put({
-            deleted: true,
-            text: ''
-        });
-
-        if (currentPinnedMsgId === msgId && canManageRoom(currentRoom)) {
-            unpinCurrentMessage();
-        }
-    }
-
-    function openRoom(room) {
-        currentRoom = room;
-        currentPinnedMsgId = null;
-        document.getElementById('room-screen').style.display = 'flex';
-        const isOfficial = room.id === OFFICIAL_CHANNEL_ID || room.verified;
-        const isModerator = canManageRoom(room);
-
-        document.getElementById('room-title').innerHTML = `
-            <span>${escapeHTML(room.name)}</span>
-            ${isOfficial ? verifiedBadgeHTML(true) : ''}
-        `;
-        document.getElementById('room-sub').textContent = room.type === 'channel'
-            ? (isOfficial ? 'Официальный канал • Видят все' : 'Канал')
-            : 'Группа';
-
-        const msgForm = document.getElementById('msg-form');
-        const roBanner = document.getElementById('readonly-banner');
-
-        if (room.type === 'channel') {
-            const canWrite = currentUser && (
-                (room.id === OFFICIAL_CHANNEL_ID && isVerifiedUser(currentUser.login)) ||
-                (room.id !== OFFICIAL_CHANNEL_ID && room.owner === currentUser.login)
-            );
-            if (canWrite) {
-                msgForm.style.display = 'flex';
-                roBanner.style.display = 'none';
-            } else {
-                msgForm.style.display = 'none';
-                roBanner.style.display = 'block';
-                roBanner.textContent = isOfficial
-                    ? 'Это официальный канал Danuastudio. Писать может только владелец.'
-                    : 'Это канал. Писать может только администратор.';
-            }
-        } else {
-            msgForm.style.display = 'flex';
-            roBanner.style.display = 'none';
-        }
-
-        // Подписка на закрепленное сообщение комнаты
-        const pinnedBar = document.getElementById('pinned-bar');
-        const pinnedBarText = document.getElementById('pinned-bar-text');
-        const unpinBarBtn = document.getElementById('unpin-bar-btn');
-        pinnedBar.style.display = 'none';
-
-        if (activePinListener) {
-            activePinListener.off();
-        }
-        activePinListener = db.get('pinned').get(room.id).on((pinData) => {
-            // Снимаем подсветку со старой кнопки закрепления
-            document.querySelectorAll('.msg-act-btn.pin.active').forEach(b => b.classList.remove('active'));
-
-            if (pinData && pinData.msgId && pinData.text) {
-                currentPinnedMsgId = pinData.msgId;
-                pinnedBarText.textContent = pinData.text;
-                pinnedBar.style.display = 'flex';
-                unpinBarBtn.style.display = isModerator ? 'inline-block' : 'none';
-
-                const activeBtn = document.getElementById('pin_btn_' + pinData.msgId);
-                if (activeBtn) activeBtn.classList.add('active');
-            } else {
-                currentPinnedMsgId = null;
-                pinnedBar.style.display = 'none';
-            }
-        });
-
-        // Подписка на сообщения комнаты
-        const msgList = document.getElementById('messages');
-        msgList.innerHTML = '';
-
-        if (activeMsgListener) {
-            activeMsgListener.off();
-        }
-
-        const roomMessagesRef = db.get('messages').get(room.id);
-        activeMsgListener = roomMessagesRef.map().on((msg, id) => {
-            const existingEl = document.getElementById('msg_' + id);
-
-            // Если сообщение помечено удаленным — убираем его с экрана у всех
-            if (!msg || msg.deleted || !msg.text) {
-                if (existingEl) existingEl.remove();
-                return;
-            }
-
-            if (existingEl) return;
-
-            const isMine = currentUser && msg.authorLogin === currentUser.login;
-            const authorVerified = isVerifiedUser(msg.authorLogin) || !!msg.verified;
-            const canDeleteThis = isModerator || isMine;
-
-            const li = document.createElement('li');
-            li.id = 'msg_' + id;
-            li.className = 'msg' + (isMine ? ' mine' : '');
-            li.dataset.ts = msg.ts || 0;
-
-            const timeStr = msg.ts
-                ? new Date(msg.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                : '';
-
-            let actionsHTML = '';
-            if (isModerator || canDeleteThis) {
-                actionsHTML += '<span class="msg-actions">';
-                if (isModerator) {
-                    const isPinnedNow = currentPinnedMsgId === id ? ' active' : '';
-                    actionsHTML += `<button type="button" id="pin_btn_${escapeHTML(id)}" class="msg-act-btn pin${isPinnedNow}" title="Закрепить сообщение">📌</button>`;
-                }
-                if (canDeleteThis) {
-                    actionsHTML += `<button type="button" class="msg-act-btn del" title="Удалить сообщение">🗑️</button>`;
-                }
-                actionsHTML += '</span>';
-            }
-
-            li.innerHTML = `
-                <div class="author" onclick="openUserByLogin('${escapeHTML(msg.authorLogin)}')">
-                    <span>${escapeHTML(msg.authorName || msg.authorLogin)}</span>
-                    ${verifiedBadgeHTML(authorVerified)}
-                </div>
-                <div class="msg-body">${escapeHTML(msg.text)}</div>
-                <div class="msg-footer">
-                    ${actionsHTML}
-                    <span class="time">${timeStr}</span>
-                </div>
-            `;
-
-            if (isModerator) {
-                const pinBtn = li.querySelector('.msg-act-btn.pin');
-                if (pinBtn) {
-                    pinBtn.onclick = (ev) => {
-                        ev.stopPropagation();
-                        if (currentPinnedMsgId === id) {
-                            unpinCurrentMessage();
-                        } else {
-                            pinMessage(id, msg.text);
-                        }
-                    };
-                }
-            }
-            if (canDeleteThis) {
-                const delBtn = li.querySelector('.msg-act-btn.del');
-                if (delBtn) {
-                    delBtn.onclick = (ev) => {
-                        ev.stopPropagation();
-                        deleteMessage(id);
-                    };
-                }
-            }
-
-            const existing = Array.from(msgList.children);
-            const nextEl = existing.find(el => Number(el.dataset.ts) > Number(li.dataset.ts));
-            if (nextEl) {
-                msgList.insertBefore(li, nextEl);
-            } else {
-                msgList.appendChild(li);
-            }
-            msgList.scrollTop = msgList.scrollHeight;
-        });
-    }
-
-    function closeRoom() {
-        document.getElementById('room-screen').style.display = 'none';
-        if (activeMsgListener) {
-            activeMsgListener.off();
-            activeMsgListener = null;
-        }
-        if (activePinListener) {
-            activePinListener.off();
-            activePinListener = null;
-        }
-        currentRoom = null;
-        currentPinnedMsgId = null;
-    }
-
-    function sendMessage(e) {
-        e.preventDefault();
-        if (!currentRoom || !currentUser) return;
-
-        if (currentRoom.id === OFFICIAL_CHANNEL_ID && !isVerifiedUser(currentUser.login)) {
-            alert('В официальный канал может писать только Danuastudio');
-            return;
-        }
-        if (currentRoom.type === 'channel' && currentRoom.owner !== currentUser.login && currentRoom.id !== OFFICIAL_CHANNEL_ID) {
-            alert('Писать в этот канал может только его создатель');
-            return;
-        }
-
-        const input = document.getElementById('messageText');
-        const text = input.value.trim();
-        if (!text) return;
-
-        const msgId = Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-        db.get('messages').get(currentRoom.id).get(msgId).put({
-            text: text,
-            authorLogin: currentUser.login,
-            authorName: currentUser.displayName,
-            verified: isVerifiedUser(currentUser.login),
-            deleted: false,
-            ts: Date.now()
-        });
-
-        input.value = '';
-    }
-
-    function createRoom() {
-        if (!currentUser) return;
-        const name = document.getElementById('new-room-name').value.trim();
-        const type = document.getElementById('new-room-type').value;
-        if (!name) return;
-
-        const roomId = 'room_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-        const roomData = {
-            id: roomId,
-            name: name,
-            type: type,
-            owner: currentUser.login,
-            verified: isVerifiedUser(currentUser.login) && type === 'channel',
-            pinned: false,
-            desc: type === 'channel' ? `Канал от @${currentUser.login}` : `Группа от @${currentUser.login}`
-        };
-
-        db.get('rooms').get(roomId).put(roomData);
-        roomsCache[roomId] = roomData;
-        renderChats();
-        closeModal('create-modal');
-        document.getElementById('new-room-name').value = '';
-        openRoom(roomData);
-    }
-
-    function openUserProfile(u) {
-        document.getElementById('prof-avatar').textContent = (u.displayName || u.login)[0].toUpperCase();
-        document.getElementById('prof-name').innerHTML = `${escapeHTML(u.displayName)} ${verifiedBadgeHTML(u.login)}`;
-        document.getElementById('prof-login').textContent = '@' + u.login;
-        document.getElementById('prof-bio').textContent = u.bio || 'Пользователь пока не добавил описание.';
-        document.getElementById('prof-msg-btn').onclick = () => {
-            closeModal('user-profile-modal');
-            startDirectChat(u);
-        };
-        document.getElementById('user-profile-modal').style.display = 'flex';
-    }
-
-    function openUserByLogin(login) {
-        if (!login) return;
-        const u = usersCache[login] || {
-            login: login,
-            displayName: isVerifiedUser(login) ? 'Danuastudio' : login,
-            bio: isVerifiedUser(login) ? 'Официальный аккаунт Danuastudio' : '',
-            verified: isVerifiedUser(login)
-        };
-        openUserProfile(u);
-    }
-
-    function startDirectChat(targetUser) {
-        if (!currentUser || targetUser.login === currentUser.login) return;
-        const pair = [currentUser.login, targetUser.login].sort();
-        const dmId = 'dm_' + pair[0] + '_' + pair[1];
-        const dmRoom = {
-            id: dmId,
-            name: `${targetUser.displayName}`,
-            type: 'dm',
-            owner: currentUser.login,
-            verified: isVerifiedUser(targetUser.login),
-            desc: `Личный чат с @${targetUser.login}`
-        };
-        roomsCache[dmId] = dmRoom;
-        db.get('rooms').get(dmId).put(dmRoom);
-        renderChats();
-        openRoom(dmRoom);
-    }
-
-    function addStory() {
-        if (!currentUser) return;
-        const text = prompt('Введите текст вашей истории:');
-        if (!text || !text.trim()) return;
-        const id = 'story_' + Date.now();
-        db.get('stories').get(id).put({
-            author: currentUser.displayName,
-            login: currentUser.login,
-            text: text.trim(),
-            ts: Date.now()
-        });
-    }
-
-    function renderStories() {
-        const bar = document.getElementById('stories-bar');
-        bar.innerHTML = `
-            <div class="story-item" onclick="addStory()">
-                <div class="story-ring add"><div class="story-avatar">+</div></div>
-                <span class="story-name">Моя история</span>
-            </div>
-        `;
-        Object.values(storiesCache).slice(-15).reverse().forEach(st => {
-            const div = document.createElement('div');
-            div.className = 'story-item';
-            div.onclick = () => {
-                document.getElementById('story-author').innerHTML = `${escapeHTML(st.author)} ${verifiedBadgeHTML(st.login)}`;
-                document.getElementById('story-content').textContent = st.text;
-                document.getElementById('story-modal').style.display = 'flex';
-            };
-            div.innerHTML = `
-                <div class="story-ring"><div class="story-avatar">${escapeHTML((st.author || 'S')[0].toUpperCase())}</div></div>
-                <span class="story-name">${escapeHTML(st.author)}</span>
-            `;
-            bar.appendChild(div);
-        });
-    }
-
-    function handleGlobalSearch(q) {
+    function handleGlobalSearch(query) {
+        const q = (query || '').trim().toLowerCase().replace(/^@/, '');
         const dropdown = document.getElementById('search-dropdown');
         const clearBtn = document.getElementById('search-clear-btn');
-        const query = q.trim().toLowerCase().replace(/^@/, '');
 
-        if (!query) {
-            dropdown.style.display = 'none';
-            clearBtn.style.display = 'none';
-            return;
-        }
-        clearBtn.style.display = 'block';
-        dropdown.style.display = 'block';
+        clearBtn.style.display = q ? 'inline-block' : 'none';
         dropdown.innerHTML = '';
 
-        const matches = Object.values(usersCache).filter(u =>
-            u.login.includes(query) || (u.displayName || '').toLowerCase().includes(query)
-        );
+        const allUsers = Object.values(allUsersCache);
+        const matches = q
+            ? allUsers.filter(u => u.login.toLowerCase().includes(q) || (u.name && u.name.toLowerCase().includes(q)))
+            : allUsers;
+
+        const header = document.createElement('div');
+        header.style.cssText = 'padding:8px 14px; font-size:11px; font-weight:700; color:var(--text-muted); border-bottom:1px solid var(--border); background:var(--input-bg);';
+        header.textContent = q
+            ? `Найдено аккаунтов: ${matches.length}`
+            : `Все зарегистрированные аккаунты (${allUsers.length})`;
+        dropdown.appendChild(header);
 
         if (!matches.length) {
-            dropdown.innerHTML = '<div style="padding:12px; font-size:13px; color:var(--text-muted);">Никого не найдено</div>';
-            return;
+            const empty = document.createElement('div');
+            empty.style.cssText = 'padding:14px; text-align:center; color:var(--text-muted); font-size:13px;';
+            empty.textContent = 'Аккаунты не найдены';
+            dropdown.appendChild(empty);
+        } else {
+            matches.forEach(u => {
+                const row = document.createElement('div');
+                row.className = 'chat-item';
+                const badge = u.verified ? '<span class="verified-icon">✓</span>' : '';
+                const isMe = u.login === currentUser ? ' (Вы)' : '';
+                row.innerHTML = `
+                    <div class="chat-avatar user-av" style="width:36px; height:36px; font-size:14px;">${(u.name || u.login)[0].toUpperCase()}</div>
+                    <div class="chat-info">
+                        <div class="chat-name">${escapeHtml(u.name || u.login)} ${badge}${isMe}</div>
+                        <div class="chat-desc">@${escapeHtml(u.login)}</div>
+                    </div>
+                `;
+                row.onclick = () => {
+                    dropdown.style.display = 'none';
+                    openUserProfile(u.login);
+                };
+                dropdown.appendChild(row);
+            });
         }
-
-        matches.forEach(u => {
-            const item = document.createElement('div');
-            item.className = 'chat-item';
-            item.onclick = () => {
-                clearGlobalSearch();
-                openUserProfile(u);
-            };
-            item.innerHTML = `
-                <div class="chat-avatar user-av" style="width:36px; height:36px; font-size:14px;">${escapeHTML((u.displayName || u.login)[0].toUpperCase())}</div>
-                <div class="chat-info">
-                    <div class="chat-name">${escapeHTML(u.displayName)} ${verifiedBadgeHTML(u.login)}</div>
-                    <div class="chat-desc">@${escapeHTML(u.login)}</div>
-                </div>
-            `;
-            dropdown.appendChild(item);
-        });
+        dropdown.style.display = 'block';
     }
 
     function clearGlobalSearch() {
@@ -1121,83 +634,417 @@
         document.getElementById('search-clear-btn').style.display = 'none';
     }
 
-    function switchTab(tab) {
-        document.getElementById('tab-chats').classList.toggle('active', tab === 'chats');
-        document.getElementById('tab-users').classList.toggle('active', tab === 'users');
-        document.getElementById('chat-list').style.display = tab === 'chats' ? 'block' : 'none';
-        document.getElementById('users-container').style.display = tab === 'users' ? 'flex' : 'none';
+    function subscribeToRooms() {
+        roomsDB.map().on((room, id) => {
+            if (!room || !room.name) return;
+            if (id.startsWith('dm_') && !id.split('_').includes(currentUser)) return;
+            allRoomsCache[id] = { ...room, id };
+            renderChatList();
+        });
     }
 
+    function renderChatList() {
+        const list = document.getElementById('chat-list');
+        list.innerHTML = '';
+        const rooms = Object.values(allRoomsCache).sort((a, b) => (b.official ? 1 : 0) - (a.official ? 1 : 0));
+
+        rooms.forEach((room) => {
+            let displayName = room.name;
+            let isPrivate = room.id.startsWith('dm_');
+            if (isPrivate) {
+                const parts = room.id.replace('dm_', '').split('_');
+                const partner = parts.find(p => p !== currentUser) || currentUser;
+                displayName = (allUsersCache[partner] && allUsersCache[partner].name) || partner;
+            }
+
+            const li = document.createElement('li');
+            li.className = 'chat-item' + (room.official ? ' pinned' : '');
+            const avatarClass = room.official ? 'chat-avatar official-av' : (isPrivate ? 'chat-avatar user-av' : 'chat-avatar');
+            const badgeHtml = room.official
+                ? '<span class="verified-icon">✓</span><span class="badge official-badge">Официально</span>'
+                : (room.type === 'channel' ? '<span class="badge">Канал</span>' : '');
+
+            li.innerHTML = `
+                <div class="${avatarClass}">${displayName[0].toUpperCase()}</div>
+                <div class="chat-info">
+                    <div class="chat-name">${escapeHtml(displayName)} ${badgeHtml}</div>
+                    <div class="chat-desc">${escapeHtml(room.desc || (isPrivate ? 'Личный чат' : 'Нажмите, чтобы открыть'))}</div>
+                </div>
+            `;
+            li.onclick = () => openRoom(room.id);
+            list.appendChild(li);
+        });
+    }
+
+    function createRoom() {
+        const name = document.getElementById('new-room-name').value.trim();
+        const type = document.getElementById('new-room-type').value;
+        if (!name) return;
+
+        const id = 'room_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        roomsDB.get(id).put({
+            id: id,
+            name: name,
+            type: type,
+            owner: currentUser,
+            desc: type === 'channel' ? 'Канал пользователя @' + currentUser : 'Общая группа'
+        }, () => {
+            document.getElementById('new-room-name').value = '';
+            closeModals();
+            openRoom(id);
+        });
+    }
+
+    function startDirectChat(targetLogin) {
+        closeModals();
+        const pair = [currentUser, targetLogin].sort();
+        const dmId = 'dm_' + pair[0] + '_' + pair[1];
+
+        roomsDB.get(dmId).once((existing) => {
+            if (!existing) {
+                roomsDB.get(dmId).put({
+                    id: dmId,
+                    name: targetLogin,
+                    type: 'group',
+                    owner: currentUser,
+                    desc: 'Личные сообщения'
+                });
+            }
+            openRoom(dmId);
+        });
+    }
+
+    function openRoom(roomId) {
+        currentRoomId = roomId;
+        renderedMsgIds.clear();
+        const msgList = document.getElementById('messages');
+        msgList.innerHTML = '';
+
+        const room = allRoomsCache[roomId] || { id: roomId, name: roomId, type: 'group' };
+        currentRoomData = room;
+
+        const isPrivate = roomId.startsWith('dm_');
+        let title = room.name;
+        let sub = room.type === 'channel' ? '📢 Канал' : '👥 Группа';
+
+        const profBtn = document.getElementById('room-profile-btn');
+        if (isPrivate) {
+            const partner = roomId.replace('dm_', '').split('_').find(p => p !== currentUser) || currentUser;
+            title = (allUsersCache[partner] && allUsersCache[partner].name) || partner;
+            sub = '@' + partner;
+            profBtn.style.display = 'inline-block';
+            profBtn.onclick = () => openUserProfile(partner);
+        } else {
+            profBtn.style.display = 'none';
+        }
+
+        document.getElementById('room-title').innerHTML = escapeHtml(title) + (room.official ? '<span class="verified-icon">✓</span>' : '');
+        document.getElementById('room-sub').textContent = sub;
+
+        const form = document.getElementById('msg-form');
+        const readonlyBanner = document.getElementById('readonly-banner');
+        if (room.type === 'channel' && room.owner !== currentUser) {
+            form.style.display = 'none';
+            readonlyBanner.style.display = 'block';
+        } else {
+            form.style.display = 'flex';
+            readonlyBanner.style.display = 'none';
+        }
+
+        document.getElementById('room-screen').style.display = 'flex';
+
+        if (activeRoomListener) activeRoomListener.off();
+        const roomNode = roomsDB.get(roomId);
+
+        roomNode.get('pinned').on((pinData) => {
+            const bar = document.getElementById('pinned-bar');
+            const unpinBtn = document.getElementById('unpin-bar-btn');
+            if (pinData && pinData.text) {
+                bar.style.display = 'flex';
+                bar.dataset.msgId = pinData.msgId || '';
+                document.getElementById('pinned-bar-text').textContent = pinData.text;
+                unpinBtn.style.display = (room.type !== 'channel' || room.owner === currentUser) ? 'inline-block' : 'none';
+            } else {
+                bar.style.display = 'none';
+            }
+        });
+
+        activeRoomListener = roomNode.get('messages').map().on((msg, msgId) => {
+            if (!msg || msg.deleted || !msg.text) {
+                const existingEl = document.getElementById('msg-' + msgId);
+                if (existingEl) existingEl.remove();
+                return;
+            }
+            renderMessage(msgId, msg);
+        });
+    }
+
+    function closeRoom() {
+        if (activeRoomListener) {
+            activeRoomListener.off();
+            activeRoomListener = null;
+        }
+        currentRoomId = null;
+        document.getElementById('room-screen').style.display = 'none';
+    }
+
+    function sendMessage(e) {
+        e.preventDefault();
+        if (!currentRoomId || !currentUser) return;
+
+        const input = document.getElementById('msg-input');
+        const text = input.value.trim();
+        if (!text) return;
+
+        const msgId = 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+        const senderInfo = allUsersCache[currentUser] || {};
+
+        roomsDB.get(currentRoomId).get('messages').get(msgId).put({
+            id: msgId,
+            sender: currentUser,
+            senderName: senderInfo.name || currentUser,
+            verified: !!senderInfo.verified,
+            text: text,
+            time: Date.now(),
+            deleted: false
+        });
+        input.value = '';
+    }
+
+    function renderMessage(msgId, msg) {
+        if (renderedMsgIds.has(msgId)) return;
+        renderedMsgIds.add(msgId);
+
+        const msgList = document.getElementById('messages');
+        const isMine = msg.sender === currentUser;
+
+        const li = document.createElement('li');
+        li.id = 'msg-' + msgId;
+        li.className = 'msg' + (isMine ? ' mine' : '');
+        li.dataset.time = msg.time || 0;
+
+        const dateObj = new Date(msg.time || Date.now());
+        const timeStr = dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const badge = msg.verified ? '<span class="verified-icon">✓</span>' : '';
+
+        const canDelete = isMine || (currentRoomData && currentRoomData.owner === currentUser);
+        const delBtn = canDelete ? `<button class="msg-act-btn del" onclick="deleteMessage('${msgId}')" title="Удалить">🗑</button>` : '';
+        const pinBtn = `<button class="msg-act-btn pin" onclick="pinMessage('${msgId}', '${escapeHtml(msg.text).replace(/'/g, "\'")}')" title="Закрепить">📌</button>`;
+
+        li.innerHTML = `
+            <div class="author" onclick="openUserProfile('${escapeHtml(msg.sender)}')">${escapeHtml(msg.senderName || msg.sender)} ${badge}</div>
+            <div class="msg-body">${escapeHtml(msg.text)}</div>
+            <div class="msg-footer">
+                <div class="msg-actions">${pinBtn}${delBtn}</div>
+                <span class="time">${timeStr}</span>
+            </div>
+        `;
+
+        const children = Array.from(msgList.children);
+        const nextEl = children.find(el => Number(el.dataset.time) > Number(li.dataset.time));
+        if (nextEl) {
+            msgList.insertBefore(li, nextEl);
+        } else {
+            msgList.appendChild(li);
+        }
+        msgList.scrollTop = msgList.scrollHeight;
+    }
+
+    function deleteMessage(msgId) {
+        if (!currentRoomId) return;
+        roomsDB.get(currentRoomId).get('messages').get(msgId).put({ deleted: true, text: '' });
+    }
+
+    function pinMessage(msgId, text) {
+        if (!currentRoomId) return;
+        roomsDB.get(currentRoomId).get('pinned').put({ msgId: msgId, text: text });
+    }
+
+    function unpinCurrentMessage() {
+        if (!currentRoomId) return;
+        roomsDB.get(currentRoomId).get('pinned').put(null);
+    }
+
+    function scrollToPinnedMessage() {
+        const msgId = document.getElementById('pinned-bar').dataset.msgId;
+        if (!msgId) return;
+        const target = document.getElementById('msg-' + msgId);
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            target.classList.add('highlight-pin');
+            setTimeout(() => target.classList.remove('highlight-pin'), 1500);
+        }
+    }
+
+    function subscribeToStories() {
+        const bar = document.getElementById('stories-bar');
+        const seenStories = new Set();
+
+        storiesDB.map().on((story, id) => {
+            if (!story || (!story.text && !story.image) || seenStories.has(id)) return;
+            if (Date.now() - (story.time || 0) > 86400000) return;
+
+            seenStories.add(id);
+            const item = document.createElement('div');
+            item.className = 'story-item';
+
+            const avatarContent = story.image
+                ? `<img src="${story.image}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`
+                : (story.authorName || story.author)[0].toUpperCase();
+
+            item.innerHTML = `
+                <div class="story-ring"><div class="story-avatar" style="overflow:hidden;">${avatarContent}</div></div>
+                <span class="story-name">${escapeHtml(story.authorName || story.author)}</span>
+            `;
+            item.onclick = () => {
+                document.getElementById('story-author').textContent = '@' + story.author;
+                const viewImg = document.getElementById('story-view-img');
+                if (story.image) {
+                    viewImg.src = story.image;
+                    viewImg.style.display = 'block';
+                } else {
+                    viewImg.style.display = 'none';
+                    viewImg.src = '';
+                }
+                document.getElementById('story-content').textContent = story.text || '';
+                document.getElementById('story-modal').style.display = 'flex';
+            };
+            bar.appendChild(item);
+        });
+    }
+
+    function addStory() {
+        clearStoryPhoto();
+        document.getElementById('story-text-input').value = '';
+        document.getElementById('add-story-modal').style.display = 'flex';
+    }
+
+    function previewStoryPhoto(input) {
+        const file = input.files && input.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+                const maxSide = 720;
+                let w = img.width;
+                let h = img.height;
+                if (w > maxSide || h > maxSide) {
+                    if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
+                    else { w = Math.round(w * maxSide / h); h = maxSide; }
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+
+                compressedStoryImage = canvas.toDataURL('image/jpeg', 0.72);
+                document.getElementById('story-photo-preview').src = compressedStoryImage;
+                document.getElementById('story-photo-preview-wrap').style.display = 'block';
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function clearStoryPhoto() {
+        compressedStoryImage = null;
+        document.getElementById('story-photo-input').value = '';
+        document.getElementById('story-photo-preview').src = '';
+        document.getElementById('story-photo-preview-wrap').style.display = 'none';
+    }
+
+    function publishStory() {
+        const text = document.getElementById('story-text-input').value.trim();
+        if (!text && !compressedStoryImage) {
+            alert('Добавьте фотографию или введите текст истории.');
+            return;
+        }
+
+        const id = 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        const me = allUsersCache[currentUser] || {};
+
+        storiesDB.get(id).put({
+            author: currentUser,
+            authorName: me.name || currentUser,
+            text: text,
+            image: compressedStoryImage || '',
+            time: Date.now()
+        }, () => {
+            clearStoryPhoto();
+            closeModals();
+        });
+    }
+
+    function openUserProfile(login) {
+        const u = allUsersCache[login] || { login, name: login };
+        document.getElementById('prof-avatar').textContent = (u.name || login)[0].toUpperCase();
+        document.getElementById('prof-name').innerHTML = escapeHtml(u.name || login) + (u.verified ? '<span class="verified-icon">✓</span>' : '');
+        document.getElementById('prof-login').textContent = '@' + login;
+        document.getElementById('prof-bio').textContent = u.bio || 'Пользователь пока не добавил описание.';
+        document.getElementById('prof-msg-btn').onclick = () => startDirectChat(login);
+        document.getElementById('profile-modal').style.display = 'flex';
+    }
+
+    function switchTab(tab) {
+        const isChats = tab === 'chats';
+        document.getElementById('tab-chats').classList.toggle('active', isChats);
+        document.getElementById('tab-users').classList.toggle('active', !isChats);
+        document.getElementById('chat-list').style.display = isChats ? 'block' : 'none';
+        document.getElementById('users-container').style.display = isChats ? 'none' : 'flex';
+    }
+
+    function openCreateModal() { document.getElementById('create-modal').style.display = 'flex'; }
     function openSettingsModal() {
-        if (!currentUser) return;
-        document.getElementById('set-display-name').value = currentUser.displayName || '';
-        document.getElementById('set-bio').value = currentUser.bio || '';
+        const me = allUsersCache[currentUser] || {};
+        document.getElementById('set-name').value = me.name || currentUser || '';
+        document.getElementById('set-bio').value = me.bio || '';
         document.getElementById('settings-modal').style.display = 'flex';
     }
-
-    function selectAccentColor(color) {
-        if (!currentUser) return;
-        currentUser.accent = color;
-        applyUserAppearance();
-    }
-
-    function selectBgPreset(bg) {
-        if (!currentUser) return;
-        currentUser.bg = bg;
-        applyUserAppearance();
+    function closeModals() {
+        document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
     }
 
     function saveSettings() {
-        if (!currentUser) return;
-        const newName = document.getElementById('set-display-name').value.trim();
-        const newBio = document.getElementById('set-bio').value.trim();
-        if (newName) currentUser.displayName = newName;
-        currentUser.bio = newBio;
-
-        const localUsers = JSON.parse(localStorage.getItem('pg_local_users') || '{}');
-        localUsers[currentUser.login] = currentUser;
-        localStorage.setItem('pg_local_users', JSON.stringify(localUsers));
-        localStorage.setItem('pg_session', JSON.stringify(currentUser));
-
-        db.get('users').get(currentUser.login).put({
-            login: currentUser.login,
-            displayName: currentUser.displayName,
-            bio: currentUser.bio,
-            verified: isVerifiedUser(currentUser.login)
-        });
-
-        updateHeaderUser();
-        closeModal('settings-modal');
-    }
-
-    function openCreateModal() {
-        document.getElementById('create-modal').style.display = 'flex';
-    }
-
-    function closeModal(id) {
-        document.getElementById(id).style.display = 'none';
+        const name = document.getElementById('set-name').value.trim() || currentUser;
+        const bio = document.getElementById('set-bio').value.trim();
+        usersDB.get(currentUser).put({ name, bio });
+        closeModals();
     }
 
     function toggleTheme() {
         const isDark = document.body.getAttribute('data-theme') === 'dark';
-        document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        const next = isDark ? 'light' : 'dark';
+        document.body.setAttribute('data-theme', next);
+        localStorage.setItem('pg_theme', next);
     }
 
-    function escapeHTML(str) {
+    function setAccent(color) {
+        document.documentElement.style.setProperty('--accent', color);
+        document.documentElement.style.setProperty('--bg-header', color);
+        localStorage.setItem('pg_accent', color);
+    }
+
+    function setWallpaper(color) {
+        document.getElementById('messages').style.backgroundColor = color;
+        localStorage.setItem('pg_wall', color);
+    }
+
+    function applySavedAppearance() {
+        const theme = localStorage.getItem('pg_theme');
+        if (theme) document.body.setAttribute('data-theme', theme);
+        const accent = localStorage.getItem('pg_accent');
+        if (accent) setAccent(accent);
+        const wall = localStorage.getItem('pg_wall');
+        if (wall) setWallpaper(wall);
+    }
+
+    function escapeHtml(str) {
         return String(str || '').replace(/[&<>"']/g, m => ({
             '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
         }[m]));
     }
-
-    window.addEventListener('DOMContentLoaded', () => {
-        ensureOfficialChannel();
-        const saved = localStorage.getItem('pg_session');
-        if (saved) {
-            try {
-                completeLogin(JSON.parse(saved));
-            } catch (e) {}
-        }
-    });
 </script>
 </body>
 </html>
